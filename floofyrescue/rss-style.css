@@ -1,0 +1,104 @@
+@charset "UTF-8";
+/*
+ * Makes the blog feed (rss.xml) readable when someone opens it in a web
+ * browser, instead of a wall of code. Feed reader apps and tools like Zapier
+ * ignore this file and read the feed as usual.
+ */
+@namespace media url('http://search.yahoo.com/mrss/');
+
+:root {
+  display: block;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2.5rem 1rem 4rem;
+  background: #fbf6ee;
+  color: #0a1c3f;
+  font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+channel {
+  display: block;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+/* Hide everything, then show only what a person reading the page needs. */
+channel > *,
+item > * {
+  display: none;
+}
+
+channel::before {
+  content: 'This is the blog feed for Floofy 5 Ferret Rescue. Feed reader apps and tools like Zapier use this address to pick up new posts automatically. To read the posts, visit the Blog page on the website.';
+  display: block;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #b8e4de;
+  border-radius: 14px;
+  background: #eef8f6;
+  color: #034648;
+}
+
+channel > title {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 600 2.1rem/1.15 Georgia, 'Times New Roman', serif;
+}
+
+channel > description {
+  display: block;
+  color: #4a5679;
+}
+
+channel > link {
+  display: block;
+  margin: 0.5rem 0 2rem;
+  color: #037c7f;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+channel > link::before {
+  content: 'Website: ';
+  color: #4a5679;
+  font-weight: 400;
+}
+
+channel > item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid #e7ddcd;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+item > title {
+  display: block;
+  order: 1;
+  font: 600 1.3rem/1.3 Georgia, 'Times New Roman', serif;
+}
+
+item > pubDate {
+  display: block;
+  order: 2;
+  margin-top: 0.2rem;
+  color: #4a5679;
+  font-size: 0.9rem;
+}
+
+item > description {
+  display: block;
+  order: 3;
+  margin-top: 0.6rem;
+}
+
+item > link {
+  display: block;
+  order: 4;
+  margin-top: 0.6rem;
+  color: #037c7f;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
