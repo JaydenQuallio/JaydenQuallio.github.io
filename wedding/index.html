@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juliet &amp; Jayden · We're getting married</title>
+<meta name="claude:search" content="A digital wedding invitation website in burgundy, olive green and gold foil on textured paper. Guests tap a sealed envelope to open it, a song starts playing from a little vinyl record, and the page reveals the invitation card, a countdown, event details, a love story with polaroid photos and an RSVP form. Styled like a vintage luxury stationery suite with wax seals, painted roses and stamps. On foldable phones, unfolding or flipping the phone open breaks the seal, and holding it half-open splits the invitation across the fold like an open card.">
+<meta name="description" content="Saturday, September 18, 2027 · Tap to open your invitation and RSVP.">
+<link rel="canonical" href="https://jaydenquallio.dev/wedding/">
+<meta name="robots" content="noindex, nofollow">   <!-- shared by link only: keep it out of search results -->
+
+<!-- Link preview (iMessage, WhatsApp, Messenger, Instagram, Android Messages). These must be full https:// addresses of where the site is hosted. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juliet &amp; Jayden">
+<meta property="og:title" content="Juliet &amp; Jayden · We're getting married">
+<meta property="og:description" content="Saturday, September 18, 2027 · Tap to open your invitation and RSVP.">
+<meta property="og:url" content="https://jaydenquallio.dev/wedding/">
+<meta property="og:image" content="https://jaydenquallio.dev/wedding/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An olive envelope sealed with a burgundy J and J wax seal and roses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jaydenquallio.dev/wedding/og-image.jpg">
+
+<!-- Phone browser polish -->
+<meta name="theme-color" content="#f4eee3">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="apple-mobile-web-app-title" content="J &amp; J">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --wine:#5a1222;--wine2:#741b30;--olive:#585b33;--olive2:#6e7146;--gold:#c6a263;--goldl:#ead6a6;--paper:#f4eee3;--card:#fcf8f1;--ink:#2e1a1c;--cream:#f1e6d2;
+  --script:'Pinyon Script',cursive;--caps:'Italiana','Cormorant Garamond',serif;--body:'Cormorant Garamond',Georgia,serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --foil:linear-gradient(100deg,#b0813f 0%,#ecd7a2 20%,#c49953 42%,#f6e7bd 58%,#b78947 78%,#e2c68c 100%)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 18px/1.6 var(--body);overflow-x:clip;background:var(--grain),var(--paper)}
+body.locked{overflow:hidden}
+img{max-width:100%}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.05}
+a{color:inherit}
+.script{font-family:var(--script);font-weight:400}
+.caps{font-family:var(--caps);letter-spacing:.12em;text-transform:uppercase}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding-block:clamp(56px,9vw,112px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:auto}
+.title{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.title h2{font-family:var(--script);font-size:clamp(48px,8vw,72px);color:var(--wine);line-height:1.1}
+.title .sub{margin:2px auto 0;max-width:30em;font-style:italic;color:#5b4a43}
+.orn{display:block;width:min(240px,62%);height:24px;margin:10px auto 0;color:var(--gold)}
+.dark{color:var(--cream);background:var(--grain),radial-gradient(ellipse at 50% 0,#771d33 0,transparent 70%),var(--wine)}
+.dark .title h2{color:var(--goldl)}
+.dark .title .sub{color:#e5d5bd}
+.green{color:var(--cream);background:var(--grain),radial-gradient(ellipse at 50% 0,#6c7044 0,transparent 70%),var(--olive)}
+svg.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- intro / envelope ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow-y:auto;
+  padding:max(24px,env(safe-area-inset-top,0px)) 16px max(24px,env(safe-area-inset-bottom,0px));
+  background:var(--grain),radial-gradient(circle at 50% 38%,#fcf8f0 0,#efe5d3 85%);transition:opacity 1.1s ease,visibility 0s 1.1s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-in{text-align:center;display:grid;justify-items:center;margin-block:auto}   /* centred, but scrolls from the top if it ever overflows */
+.iw,.ie,.it{display:grid;justify-items:center;align-content:center}
+.were{font-family:var(--script);font-size:clamp(46px,11vw,64px);color:var(--wine);line-height:.9}
+.gm{font-family:var(--caps);text-transform:uppercase;font-size:clamp(24px,6.4vw,40px);letter-spacing:.16em;color:var(--ink);margin-top:4px;padding-left:.16em}
+.intro-in .orn{margin:14px auto 10px}
+.who{font-family:var(--script);font-size:clamp(28px,7vw,36px);color:var(--olive)}
+.env{position:relative;--ew:min(360px,76vw,calc((100vh - 420px) * 1.42));width:var(--ew);aspect-ratio:1.42;transition:margin-top .8s ease;border:0;padding:0;background:none;cursor:pointer;perspective:1400px;container-type:inline-size;margin-top:clamp(54px,10vh,96px)}
+.env:focus-visible{outline:2px solid var(--wine);outline-offset:12px;border-radius:8px}
+.env .back{position:absolute;inset:0;z-index:1;border-radius:5px;background:var(--grain),var(--olive);box-shadow:0 26px 40px -18px #3b2a1a99,0 2px 4px #3b2a1a33}
+.env .back::before{content:"";position:absolute;inset:6px 6px 45%;border-radius:3px 3px 0 0;background:var(--liner)}
+.env{--liner:radial-gradient(circle at 50% 50%,#c6a26344 0 2px,transparent 2.5px) 0 0/16px 16px,repeating-linear-gradient(45deg,#ffffff08 0 8px,transparent 8px 16px),linear-gradient(#6a1729,#4c0e1c)}
+.env .letter{position:absolute;left:7%;right:7%;top:5%;height:88%;z-index:2;background:var(--grain),var(--card);border-radius:3px;display:grid;place-content:center;text-align:center;gap:4px;overflow:hidden;
+  box-shadow:0 0 0 1px #e4d6bd inset,0 -6px 14px -8px #0003;transition:transform 1s .55s cubic-bezier(.2,.7,.2,1)}
+.letter .script{font-size:calc(var(--ew) * .084);font-size:8.4cqi;color:var(--wine);line-height:1.15;white-space:nowrap;padding:0 .3em}
+.letter .caps{font-size:clamp(10px,calc(var(--ew) * .034),12px);font-size:clamp(10px,3.4cqi,12px);color:var(--olive)}
+.env .pocket{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;border-radius:5px;overflow:hidden}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;transform-style:preserve-3d;transition:transform .85s ease,z-index 0s .42s}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .o{background:var(--grain),linear-gradient(#6d7044,#575a32)}
+.flap .in{transform:rotateX(180deg);background:var(--liner)}
+.env .wax{position:absolute;left:50%;top:58%;width:24%;z-index:5;translate:-50% -50%;transition:opacity .4s,scale .4s;filter:drop-shadow(0 3px 3px #0005)}
+.env .rec{position:absolute;right:-17%;top:8%;width:52%;z-index:0;transition:transform 1.2s .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 6px 8px #0004)}
+.env .bloom{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 8px #2a0a1240)}
+.env .b1{left:-22%;bottom:-27%;width:60%}
+.env .b2{right:-14%;top:-24%;width:40%;rotate:160deg}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .letter{transform:translateY(-58%)}
+.env.open .wax{opacity:0;scale:.6}
+.env.open .rec{transform:translateX(18%) rotate(140deg)}
+.tap{margin-top:clamp(44px,8vh,72px);font-family:var(--caps);text-transform:uppercase;letter-spacing:.24em;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:12px;animation:breathe 2.6s ease-in-out infinite}
+.tap::before,.tap::after{content:"";width:28px;border-top:1px solid var(--gold)}
+@keyframes breathe{50%{opacity:.4}}
+
+/* ---------- short screens: landscape phones, iPhone Duo, flip-phone cover screens ---------- */
+@media (max-height:640px){
+  .env{--ew:min(300px,70vw,calc(40vh * 1.42));margin-top:clamp(28px,6vh,44px)}
+  .tap{margin-top:clamp(22px,5vh,36px)}
+  .intro-in .orn{margin:8px auto 6px}
+}
+@media (max-height:460px){
+  .were{font-size:36px}.gm{font-size:19px;letter-spacing:.14em}.who{font-size:24px}
+  .intro-in .orn{width:150px;height:16px;margin:4px auto}
+  .env{--ew:min(240px,62vw,calc(42vh * 1.42));margin-top:18px}
+  .tap{margin-top:16px;font-size:13px}
+}
+@media (min-aspect-ratio:4/3) and (max-height:640px){
+  .intro-in{width:min(100%,980px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"w e" "w t";column-gap:4vw;align-items:center}
+  .iw{grid-area:w}.ie{grid-area:e}.it{grid-area:t}
+  .it .tap{margin-top:clamp(34px,8vh,52px)}
+}
+
+@supports (height:1svh){
+  @media (max-height:640px){.env{--ew:min(300px,70vw,calc(40svh * 1.42))}}
+  @media (max-height:460px){.env{--ew:min(240px,62vw,calc(42svh * 1.42))}}
+}
+
+/* ---------- foldable phones: an add-on that ordinary phones never trigger ---------- */
+.hint{margin-top:12px;font-style:italic;font-size:17px;color:var(--olive);display:flex;align-items:center;gap:10px}
+.hint::before,.hint::after{content:"\2726";font-style:normal;font-size:10px;color:var(--gold)}
+/* unfolding the phone breaks the seal and lifts the letter; a tap still opens it and starts the song */
+.env.peek{margin-top:calc(var(--ew) * .2 + 14px)}
+.env.peek:not(.open) .flap{transform:rotateX(116deg);z-index:1}
+.env.peek .wax{opacity:0;scale:.6}
+.env.peek:not(.open) .letter{transform:translateY(-30%)}
+.env.peek:not(.open) .letter::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,#fffaf0cc 50%,transparent);transform:translateX(-120%) skewX(-14deg);animation:sheen 1.5s 1s ease-out forwards;pointer-events:none}
+@keyframes sheen{to{transform:translateX(320%) skewX(-14deg)}}
+.tap.glow{color:var(--wine)}
+/* half-open like a book: words on the left page, envelope on the right, nothing on the fold */
+html[data-fold=book] #intro{padding:0;place-items:stretch}
+html[data-fold=book] .intro-in{width:100%;height:100%;grid-template-columns:var(--s0) var(--s1);column-gap:var(--hinge);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"w ." "w e" "w t" "w .";align-items:center}
+html[data-fold=book] .iw{grid-area:w;padding:0 16px}
+html[data-fold=book] .ie{grid-area:e}
+html[data-fold=book] .it{grid-area:t}
+html[data-fold=book] .env{--ew:min(320px,calc(var(--s1) * .68));margin-top:40px}
+/* half-folded flip phone or laptop pose: envelope on the top screen, words and tap on the bottom */
+html[data-fold=table] #intro{padding:0;place-items:stretch}
+html[data-fold=table] .intro-in{width:100%;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--s0) var(--hinge) 1fr auto auto 1fr;grid-template-areas:"e" "." "." "w" "t" "."}
+html[data-fold=table] .ie{grid-area:e;align-self:center}
+html[data-fold=table] .iw{grid-area:w}
+html[data-fold=table] .it{grid-area:t}
+html[data-fold=table] .env{--ew:min(280px,64vw,calc(var(--s0) * .86));margin-top:0}
+html[data-fold=table] .env.peek{margin-top:0}
+html[data-fold=table] .were{font-size:38px}html[data-fold=table] .gm{font-size:20px}html[data-fold=table] .intro-in .orn{margin:6px auto}
+html[data-fold=table] .tap{margin-top:18px}
+/* after opening, a book-held phone shows the invitation as an open card: photos left, invitation right */
+html[data-fold=book] .hero-band{padding-left:0;padding-right:0}
+html[data-fold=book] .hero{max-width:none;grid-template-columns:var(--s0) var(--s1);gap:28px var(--hinge);grid-template-areas:"a c" "b c"}
+html[data-fold=book] .hero>.side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:0 12px;gap:12px}
+html[data-fold=book] .hero>.side:first-child{grid-area:a}
+html[data-fold=book] .hero>.side:last-child{grid-area:b}
+html[data-fold=book] .arch{grid-area:c;grid-column:auto;order:0;width:calc(100% - 32px);max-width:440px;justify-self:center;margin-top:30px}
+html[data-fold=book] .badge{width:118px}html[data-fold=book] .stamp{width:150px;padding:16px}html[data-fold=book] .stamp .d{font-size:46px}html[data-fold=book] .stamp .script{font-size:25px}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:40;background:#f4eee3e8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #d8c7a6;padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,44px);padding:6px 16px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;font-family:var(--caps);letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:12px 2px;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--wine2)}
+nav .mono{font-family:var(--script);font-size:30px;letter-spacing:0;text-transform:none;color:var(--wine);padding:4px 8px}
+@media(max-width:520px){nav .mono{display:none}nav{gap:20px}nav a{font-size:13px}}
+
+/* ---------- hero collage ---------- */
+.hero-band{padding-top:clamp(64px,8vw,96px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;max-width:1180px;margin:auto}
+.side{display:grid;gap:clamp(24px,4vw,48px);justify-items:center}
+.arch{position:relative;color:var(--cream);text-align:center;padding:clamp(84px,13vw,112px) clamp(24px,5vw,44px) 40px;
+  background:var(--grain),radial-gradient(ellipse at 50% 20%,#781d33 0,transparent 70%),var(--wine);
+  border-radius:999px 999px 12px 12px/250px 250px 12px 12px;
+  box-shadow:inset 0 0 0 10px var(--wine),inset 0 0 0 11px var(--gold),inset 0 0 0 14px var(--wine),inset 0 0 0 14.6px #c6a26388,0 34px 50px -26px #2a0a12bb}
+.arch>.wax{position:absolute;top:-38px;left:50%;translate:-50% 0;width:84px;filter:drop-shadow(0 4px 4px #0005)}
+.arch .pre{font-size:17px;font-style:italic;color:#e9dcc6;margin:0 0 20px}
+.arch h1{font-family:var(--caps);font-size:clamp(42px,8vw,60px);letter-spacing:.06em}
+.arch h1 span{display:block}
+.arch h1:focus{outline:none}
+.arch h1 .amp{font-family:var(--script);font-size:.78em;letter-spacing:0;margin:.08em 0 .02em;line-height:1}
+.arch .req{margin:22px auto 24px;max-width:18em;color:#efe3cf;font-size:18px;line-height:1.5}
+.arch .when{font-family:var(--caps);letter-spacing:.1em;border-block:1px solid #c6a26377;padding:14px 0;margin:0 4%;line-height:1.35}
+.arch .when .d1{font-size:15px;color:#e5d5bd;display:block}
+.arch .when .d2{font-size:clamp(22px,4.4vw,27px);display:block;margin-top:2px}
+.arch .where{margin-top:18px;font-size:17px;color:#efe3cf;line-height:1.45}
+.arch .sprigs{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 2% 0}
+.arch .sprigs svg{width:42px;height:62px}
+.arch .rsvp-link{font-family:var(--caps);letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--goldl);text-decoration:none;border-bottom:1px solid #c6a26388;padding:8px 0 4px;align-self:center}
+.pol{background:#fffdf8;padding:10px 10px 0;box-shadow:0 2px 3px #0000001a,0 18px 30px -14px #0008;width:min(230px,100%);margin:0;position:relative}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(1.02);background:#ddd8d0}
+.pol figcaption{font-family:var(--script);font-size:24px;text-align:center;color:var(--ink);padding:6px 0 10px;line-height:1.3}
+.pol::before{content:"";position:absolute;top:-13px;left:50%;width:78px;height:26px;translate:-50% 0;rotate:-3deg;background:#eee2c8cc;box-shadow:0 1px 2px #0002;z-index:1}
+.tl{rotate:-6deg}.tr{rotate:5deg}
+.scal{--s:14px;background:radial-gradient(closest-side,var(--c) 96%,#0000) top/var(--s) var(--s) round no-repeat,radial-gradient(closest-side,var(--c) 96%,#0000) bottom/var(--s) var(--s) round no-repeat,
+  radial-gradient(closest-side,var(--c) 96%,#0000) left/var(--s) var(--s) no-repeat round,radial-gradient(closest-side,var(--c) 96%,#0000) right/var(--s) var(--s) no-repeat round,
+  linear-gradient(var(--c) 0 0) center/calc(100% - var(--s)) calc(100% - var(--s)) no-repeat}
+.stamp-w{filter:drop-shadow(0 12px 14px #0003)}
+.stamp{--c:var(--card);color:var(--wine);text-align:center;padding:20px;width:172px;rotate:5deg}
+.stamp>div{border:1px solid var(--gold);outline:1px solid #c6a26355;outline-offset:-5px;padding:12px 4px}
+.stamp .script{font-size:31px;line-height:1}
+.stamp .d{font-family:var(--caps);font-size:58px;line-height:1;margin:2px 0}
+.stamp .y{font-family:var(--caps);letter-spacing:.18em;font-size:14px;color:var(--olive)}
+.badge{width:152px;aspect-ratio:1;display:grid;place-content:center;text-align:center;text-decoration:none;position:relative;rotate:-6deg;transition:rotate .3s}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 12px #0004)}
+.badge span{position:relative}
+.badge .script{font-size:34px;line-height:1}
+.badge .caps{font-size:11px;letter-spacing:.2em;color:var(--goldl)}
+.badge:hover{rotate:-1deg}
+.badge:focus-visible{outline:2px solid var(--wine);outline-offset:6px;border-radius:50%}
+@media(max-width:800px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 14px}
+  .arch{grid-column:1/-1;order:-1;max-width:440px;width:100%;justify-self:center;margin-top:30px}
+  .badge{width:128px}.stamp{width:152px}.stamp .d{font-size:50px}
+  .side{gap:34px}
+}
+
+/* ---------- countdown ---------- */
+.count{text-align:center}
+.count h2{font-family:var(--script);font-size:clamp(44px,7vw,64px);color:var(--goldl);line-height:1.1}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:26px auto 0}
+.cd>div{padding:4px 6px}
+.cd>div+div{border-left:1px solid #c6a26366}
+.cd b{display:block;font:400 clamp(40px,10vw,78px)/1.05 var(--caps)}
+.cd span{font-family:var(--caps);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#e3dcc4}
+.count .date-line{margin:28px 0 0;font-style:italic;color:#e9e1c9}
+
+/* ---------- details ---------- */
+.ovals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);justify-items:center}
+.oval{width:100%;max-width:270px;aspect-ratio:3/4;border-radius:50%;display:grid;place-content:center;text-align:center;padding:16% 13%;color:var(--cream);
+  background:var(--grain),radial-gradient(ellipse at 50% 15%,#7a1f35,transparent 70%),var(--wine);
+  box-shadow:inset 0 0 0 9px var(--wine),inset 0 0 0 10px var(--gold),0 22px 32px -22px #2a0a12aa}
+.oval:nth-child(even){background:var(--grain),radial-gradient(ellipse at 50% 15%,#70744a,transparent 70%),var(--olive);box-shadow:inset 0 0 0 9px var(--olive),inset 0 0 0 10px var(--gold),0 22px 32px -22px #1f200faa}
+.oval h3{font-family:var(--caps);font-size:clamp(20px,2.1vw,25px);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.oval p{margin:0;font-size:17px;line-height:1.4}
+.oval .big{font-family:var(--script);font-size:34px;color:var(--goldl);margin-bottom:6px;line-height:1}
+@media(max-width:980px){.ovals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ovals{grid-template-columns:minmax(0,1fr);gap:22px}.oval{max-width:250px;aspect-ratio:4/5}}
+.steps{list-style:none;padding:0;margin:clamp(48px,7vw,76px) auto 0;max-width:880px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0}
+.steps li{text-align:center;position:relative;padding-top:34px}
+.steps li::before{content:"";position:absolute;top:9px;left:0;right:0;border-top:1px solid var(--gold)}
+.steps li:first-child::before{left:50%}.steps li:last-child::before{right:50%}
+.steps li::after{content:"";position:absolute;top:3px;left:50%;width:13px;height:13px;translate:-50% 0;rotate:45deg;background:var(--wine);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--gold)}
+.steps b{display:block;font-family:var(--caps);font-size:26px;color:var(--wine);font-weight:400}
+.steps span{font-size:17px;font-style:italic}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2)::before{right:50%}.steps li:nth-child(3)::before{left:50%}}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font:400 14px var(--caps);letter-spacing:.16em;text-transform:uppercase;background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--wine);color:var(--card)}
+.btn:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.btn.solid{background:var(--wine);color:var(--card)}
+.btn.solid:hover{background:var(--wine2)}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,84px);align-items:center;max-width:1040px;margin:auto}
+.dark .pair{display:flex;justify-content:center;padding:20px 0}
+.dark .pair .pol{width:min(220px,48%)}
+.dark .pair .pol+.pol{margin-left:-6%;margin-top:64px}
+.story p{margin:0 0 1em;max-width:32em;font-size:19px}
+.story p:first-of-type::first-letter{font-family:var(--caps);float:left;font-size:3.3em;line-height:.85;padding:6px 10px 0 0;color:var(--goldl)}
+.story .sig{font-family:var(--script);font-size:38px;color:var(--goldl)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:1040px;margin:clamp(56px,8vw,88px) auto 0}
+.strip .pol{width:100%}
+.strip .pol:nth-child(odd){rotate:-3deg}.strip .pol:nth-child(even){rotate:3deg;margin-top:24px}
+@media(max-width:720px){.story-grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- rsvp ---------- */
+.rsvp-w{filter:drop-shadow(0 26px 32px #2a0a1240);max-width:640px;margin:auto}
+.rsvp{--c:var(--wine);--s:22px;color:var(--cream);padding:clamp(26px,5vw,42px) clamp(20px,5vw,42px)}
+.rsvp>div{border:1px solid #c6a26399;outline:1px solid #c6a26344;outline-offset:-6px;padding:clamp(24px,4.5vw,40px) clamp(18px,4.5vw,40px)}
+.rsvp h2{font-family:var(--caps);font-size:clamp(46px,8vw,60px);letter-spacing:.12em;text-align:center;padding-left:.12em}
+.rsvp .by{text-align:center;margin:6px 0 28px;font-style:italic;color:#e9dcc6}
+form{display:grid;gap:20px}
+label,legend{display:block;font-family:var(--caps);letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--goldl);margin-bottom:8px}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:50px;border:1px solid transparent;border-radius:4px;padding:12px 14px;font:500 17px var(--body);color:var(--ink);background:var(--card);-webkit-appearance:none;appearance:none}
+select{background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a1222' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:40px}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8a7a70;font-style:italic}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.choice label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 18px;border:1px solid #c6a26399;border-radius:999px;cursor:pointer;margin:0;font:500 18px var(--body);letter-spacing:0;text-transform:none;color:var(--cream);transition:background .2s}
+.choice input{accent-color:var(--gold);width:19px;height:19px;flex:none}
+.choice label:has(input:checked){background:#c6a26333;border-color:var(--gold)}
+.choice label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px}
+.rsvp .btn{border-color:var(--gold);color:var(--wine);background:var(--foil);justify-self:center;margin-top:8px;min-width:220px;font-size:15px}
+.rsvp .btn:hover{filter:brightness(1.06)}
+.rsvp .btn:disabled{opacity:.6}
+.thanks{text-align:center;padding:24px 0 8px}
+.thanks .script{font-size:clamp(44px,9vw,60px);margin:0;line-height:1.1}
+.thanks p{margin:.6em 0 1.4em}
+.thanks .btn{background:none;color:var(--goldl)}
+[hidden]{display:none!important}
+
+/* ---------- footer ---------- */
+footer{text-align:center;padding-bottom:max(56px,calc(env(safe-area-inset-bottom,0px) + 40px))}
+footer .wax{width:88px;display:block;margin:0 auto 12px;filter:drop-shadow(0 4px 4px #0004)}
+footer .script{font-size:clamp(44px,8vw,62px);line-height:1.15}
+footer .caps{letter-spacing:.24em;font-size:15px;margin-top:6px;color:#e9e1c9}
+footer small{display:block;margin-top:30px;font-size:14px;opacity:.7}
+
+/* ---------- music record ---------- */
+#music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+#music svg{width:100%;height:100%;filter:drop-shadow(0 8px 12px #0005);display:block}
+#music .disc{transform-origin:50% 50%;transform-box:fill-box}
+#music.on .disc{animation:spin 3.6s linear infinite}
+#music .ico{position:absolute;inset:0;display:grid;place-items:center;color:var(--goldl);font-size:14px;pointer-events:none}
+#music:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+#music .tag{position:absolute;right:74px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--card);color:var(--wine);font:italic 500 15px var(--body);padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px #0002;transition:opacity .6s;pointer-events:none}
+#music .tag.hide{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+</style>
+<script>
+/* Photos: put your pictures in the photos folder as 1.jpg ... 8.jpg. Until a file exists, a soft placeholder shows. */
+function ph(img){
+  img.onerror=null;
+  var n=img.dataset.n||'';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ddd5"/><stop offset="1" stop-color="#a9a49d"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><g fill="none" stroke="#f7f3ec" stroke-width="2" opacity=".9"><rect x="150" y="205" width="100" height="74" rx="8"/><circle cx="200" cy="242" r="22"/><path d="M178 205l8-14h28l8 14"/></g><text x="200" y="320" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#f7f3ec">photo '+n+'</text></svg>';
+  img.src='data:image/svg+xml,'+encodeURIComponent(s);
+}
+</script>
+</head>
+<body class="locked">
+
+<!--DEFS-->
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="pa" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b040e"/><stop offset=".5" stop-color="#6a1327"/><stop offset="1" stop-color="#a6384f"/></linearGradient>
+    <linearGradient id="pb" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33050f"/><stop offset=".55" stop-color="#7b1b31"/><stop offset="1" stop-color="#bd4c64"/></linearGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#848856"/><stop offset="1" stop-color="#474a26"/></linearGradient>
+    <radialGradient id="sg" cx="38" cy="32" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9a2840"/><stop offset=".6" stop-color="#701329"/><stop offset="1" stop-color="#4e0a1a"/></radialGradient>
+    <path id="petal" d="M50 50C33 46 19 31 26 16 32 6 44 4 50 10 56 4 68 6 74 16 81 31 67 46 50 50Z"/>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="#2b040e"/>
+      <g fill="url(#pa)" stroke="#c85f76" stroke-width=".8" stroke-opacity=".5">
+        <use href="#petal"/><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/>
+      </g>
+      <g fill="url(#pb)" stroke="#d27088" stroke-width=".9" stroke-opacity=".5" transform="translate(50 50) scale(.76) rotate(36) translate(-50 -50)">
+        <use href="#petal"/><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/>
+      </g>
+      <g fill="url(#pa)" stroke="#d27088" stroke-width="1.1" stroke-opacity=".55" transform="translate(50 50) scale(.54) rotate(14) translate(-50 -50)">
+        <use href="#petal"/><use href="#petal" transform="rotate(90 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(270 50 50)"/>
+      </g>
+      <g fill="url(#pb)" stroke="#dc8197" stroke-width="1.6" stroke-opacity=".55" transform="translate(50 50) scale(.34) rotate(60) translate(-50 -50)">
+        <use href="#petal"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/>
+      </g>
+      <path fill="none" stroke="#2b040e" stroke-width="1.4" stroke-linecap="round" d="M50 51c-2-2 0-5 3-4s3 5 0 7-8 1-8-4 5-8 10-6"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 60 26">
+      <path fill="url(#lg)" d="M1 13C12 2 40 0 59 13 40 26 12 24 1 13z"/>
+      <path fill="none" stroke="#3a3d1e" stroke-width=".8" d="M3 13C20 12 40 12 57 13"/>
+      <path fill="none" stroke="#3a3d1e" stroke-width=".5" opacity=".55" d="M17 13l7-6M28 13l7-7M39 13l7-5M17 13l7 6M28 13l7 7M39 13l7 5"/>
+    </symbol>
+    <symbol id="euc" viewBox="0 0 40 120">
+      <path d="M20 120C18 80 23 40 20 2" stroke="#6b7659" stroke-width="1.3" fill="none"/>
+      <g fill="#93a084" stroke="#6b7659" stroke-width=".6"><circle cx="11" cy="102" r="8"/><circle cx="29" cy="90" r="8"/><circle cx="11" cy="76" r="7"/><circle cx="29" cy="64" r="7"/><circle cx="13" cy="50" r="6"/><circle cx="27" cy="39" r="6"/><circle cx="15" cy="27" r="5"/><circle cx="25" cy="17" r="4.5"/><circle cx="20" cy="6" r="3.5"/></g>
+    </symbol>
+    <symbol id="bunch" viewBox="0 0 240 200">
+      <use href="#euc" x="-6" y="20" width="44" height="130" transform="rotate(-58 16 85)"/>
+      <use href="#euc" x="190" y="50" width="40" height="120" transform="rotate(62 210 110)"/>
+      <use href="#leaf" x="0" y="112" width="92" height="40" transform="rotate(-20 46 132)"/>
+      <use href="#leaf" x="134" y="132" width="98" height="42" transform="rotate(16 183 153)"/>
+      <use href="#leaf" x="72" y="6" width="80" height="34" transform="rotate(-72 112 23)"/>
+      <use href="#leaf" x="22" y="48" width="72" height="31" transform="rotate(-38 58 63)"/>
+      <use href="#leaf" x="152" y="44" width="76" height="32" transform="rotate(30 190 60)"/>
+      <g fill="#f6efe2"><circle cx="40" cy="78" r="4.5"/><circle cx="31" cy="86" r="3.5"/><circle cx="46" cy="90" r="3"/><circle cx="198" cy="104" r="4.5"/><circle cx="207" cy="95" r="3.5"/><circle cx="160" cy="24" r="3.5"/><circle cx="168" cy="31" r="3"/></g>
+      <use href="#rose" x="28" y="64" width="104" height="104"/>
+      <use href="#rose" x="114" y="78" width="88" height="88"/>
+      <use href="#rose" x="86" y="22" width="68" height="68"/>
+      <g><ellipse cx="186" cy="44" rx="8" ry="10" fill="#7a1a30"/><path d="M178 50c4 6 12 6 16 0" fill="none" stroke="#585b33" stroke-width="2"/><ellipse cx="24" cy="146" rx="7" ry="9" fill="#6c1529" transform="rotate(-30 24 146)"/></g>
+      <g fill="#c6a263"><circle cx="210" cy="72" r="2.4"/><circle cx="12" cy="112" r="2.4"/><circle cx="128" cy="10" r="2.4"/></g>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 44 64">
+      <g fill="none" stroke="#c6a263" stroke-width="1.2" stroke-linecap="round">
+        <path d="M22 62C20 44 22 24 30 4"/>
+        <path d="M21 50c-8-2-14-8-15-15 8 1 13 7 15 15zM22 38c7-3 13-9 14-16-8 2-13 8-14 16zM24 26c-6-3-9-9-9-15 6 2 9 8 9 15zM27 14c5-3 8-7 9-12-5 1-8 6-9 12z"/>
+      </g>
+    </symbol>
+    <symbol id="orn" viewBox="0 0 240 24">
+      <g fill="none" stroke="currentColor" stroke-width="1"><path d="M10 12H98M142 12H230"/><path d="M98 12c7-8 15-8 22 0-7 8-15 8-22 0zM120 12c7-8 15-8 22 0-7 8-15 8-22 0z"/></g>
+      <g fill="currentColor"><circle cx="120" cy="12" r="2.6"/><circle cx="6" cy="12" r="1.8"/><circle cx="234" cy="12" r="1.8"/></g>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 100 100">
+      <g fill="url(#sg)">
+        <circle cx="50" cy="50" r="42"/>
+        <circle cx="50" cy="9" r="8"/><circle cx="79" cy="21" r="8"/><circle cx="91" cy="50" r="8"/><circle cx="79" cy="79" r="8"/>
+        <circle cx="50" cy="91" r="8"/><circle cx="21" cy="79" r="8"/><circle cx="9" cy="50" r="8"/><circle cx="21" cy="21" r="8"/>
+        <circle cx="66" cy="12" r="6"/><circle cx="88" cy="34" r="6"/><circle cx="88" cy="66" r="6"/><circle cx="66" cy="88" r="6"/>
+        <circle cx="34" cy="88" r="6"/><circle cx="12" cy="66" r="6"/><circle cx="12" cy="34" r="6"/><circle cx="34" cy="12" r="6"/>
+      </g>
+      <circle cx="50" cy="50" r="33" fill="#560c1c"/>
+      <circle cx="50" cy="50" r="30.5" fill="url(#sg)"/>
+      <path d="M28 36c8-12 24-15 36-7" stroke="#c45a72" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M25 22c8-8 20-11 32-9" stroke="#d47a8f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
+    </symbol>
+    <symbol id="record" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="49" fill="#151213"/>
+      <g fill="none" stroke="#2d292a" stroke-width=".8"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/></g>
+      <path d="M50 50 20 12A49 49 0 0 1 50 1z" fill="#fff" opacity=".08"/>
+      <path d="M50 50 80 88A49 49 0 0 1 50 99z" fill="#fff" opacity=".05"/>
+      <circle cx="50" cy="50" r="17" fill="#741b30"/>
+      <circle cx="50" cy="50" r="14" fill="none" stroke="#c6a263" stroke-width=".7"/>
+      <text x="50" y="47" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="7" fill="#ead6a6">J&amp;J</text>
+      <circle cx="50" cy="50" r="2" fill="#f4eee3"/>
+    </symbol>
+  </defs>
+</svg>
+<!--/DEFS-->
+
+<!-- ================= ENVELOPE INTRO ================= -->
+<div id="intro">
+  <div class="intro-in">
+    <div class="iw">
+      <div class="were">We're</div>
+      <div class="gm">Getting married</div>
+      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+      <div class="who">Juliet &amp; Jayden</div>
+    </div>
+    <div class="ie">
+    <button class="env" id="env" aria-label="Open the invitation">
+      <svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><use href="#record"/></svg>
+      <span class="back"></span>
+      <span class="letter"><span class="caps">You are invited</span><span class="script">Juliet &amp; Jayden</span><span class="caps">09 · 18 · 2027</span></span>
+      <svg class="pocket" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6f7246"/><stop offset="1" stop-color="#62653b"/></linearGradient></defs>
+        <polygon points="0,0 0,100 74,56" fill="#63663b"/>
+        <polygon points="142,0 142,100 68,56" fill="#5f6238"/>
+        <polygon points="0,100 142,100 71,50" fill="url(#pk)"/>
+        <polyline points="0,100 71,50 142,100" fill="none" stroke="#45472a" stroke-width=".5"/>
+        <polyline points="0,0 74,56" fill="none" stroke="#4a4c2c" stroke-width=".35"/>
+        <polyline points="142,0 68,56" fill="none" stroke="#4a4c2c" stroke-width=".35"/>
+      </svg>
+      <span class="flap"><i class="o"></i><i class="in"></i></span>
+      <svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/><text x="50" y="60" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#ead6a6">J&amp;J</text></svg>
+      <svg class="bloom b1" viewBox="0 0 240 200" aria-hidden="true"><use href="#bunch"/></svg>
+      <svg class="bloom b2" viewBox="0 0 240 200" aria-hidden="true"><use href="#bunch"/></svg>
+    </button>
+    </div>
+    <div class="it">
+      <div class="tap" id="tap">Tap to open</div>
+      <div class="hint" id="fold-hint" hidden>or unfold your phone</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MAIN SITE ================= -->
+<header inert>
+  <nav aria-label="Sections">
+    <a href="#day">Our day</a>
+    <a href="#details">Details</a>
+    <a class="mono" href="#day" aria-label="Top">J &amp; J</a>
+    <a href="#story">Our story</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+</header>
+
+<main inert>
+  <section class="band hero-band" id="day">
+    <div class="hero">
+      <div class="side">
+        <figure class="pol tl"><img src="photos/1.jpg" data-n="1" alt="Juliet and Jayden" onerror="ph(this)" decoding="async"><figcaption>us</figcaption></figure>
+        <div class="stamp-w"><div class="stamp scal"><div><div class="script">September</div><div class="d">18</div><div class="y">2027</div></div></div></div>
+      </div>
+
+      <article class="arch">
+        <svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/><text x="50" y="60" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#ead6a6">J&amp;J</text></svg>
+        <p class="pre">Together with their families</p>
+        <h1><span class="foil">Juliet</span><span class="amp foil">&amp;</span><span class="foil">Jayden</span></h1>
+        <p class="req">request the honour of your presence as they celebrate their marriage</p>
+        <div class="when"><span class="d1">Saturday</span><span class="d2 foil">September 18, 2027</span></div>
+        <div class="where">Four o'clock in the afternoon<br>Willow Creek Estate<br>Sonoma, California</div>
+        <div class="sprigs"><svg aria-hidden="true"><use href="#sprig"/></svg><a class="rsvp-link" href="#rsvp">Kindly RSVP</a><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#sprig"/></svg></div>
+      </article>
+
+      <div class="side">
+        <a class="badge" href="#details"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg><span><span class="script foil">Details</span><br><span class="caps">Tap here</span></span></a>
+        <figure class="pol tr"><img src="photos/2.jpg" data-n="2" alt="Juliet and Jayden" onerror="ph(this)" decoding="async"><figcaption>forever</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band count green" aria-label="Countdown">
+    <h2>Until we say I do</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="cd" id="cd">
+      <div><b class="foil" id="cd-d">0</b><span>Days</span></div>
+      <div><b class="foil" id="cd-h">0</b><span>Hours</span></div>
+      <div><b class="foil" id="cd-m">0</b><span>Minutes</span></div>
+      <div><b class="foil" id="cd-s">0</b><span>Seconds</span></div>
+    </div>
+    <p class="date-line">Saturday, the eighteenth of September, two thousand twenty-seven</p>
+  </section>
+
+  <section class="band" id="details">
+    <div class="wrap">
+      <div class="title"><h2>The details</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><p class="sub">Everything you need to know for our day</p></div>
+      <div class="ovals">
+        <div class="oval"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>The Garden Chapel<br>Willow Creek Estate<br>Sonoma, California</p></div>
+        <div class="oval"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>The Grand Barn<br>on the estate grounds</p></div>
+        <div class="oval"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>Black tie optional.<br>Jewel tones welcome; the ceremony is on grass.</p></div>
+        <div class="oval"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
+      </div>
+      <ol class="steps">
+        <li><b>4:00</b><span>Ceremony</span></li>
+        <li><b>5:00</b><span>Cocktail hour</span></li>
+        <li><b>6:30</b><span>Dinner</span></li>
+        <li><b>8:00</b><span>Dancing</span></li>
+      </ol>
+      <div class="acts">
+        <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270918T160000/20270918T230000&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
+        <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Willow%20Creek%20Estate%20Sonoma%20California">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark story" id="story">
+    <div class="title"><h2>Our love story</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg></div>
+    <div class="story-grid">
+      <div class="pair">
+        <figure class="pol tl"><img src="photos/3.jpg" data-n="3" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>the beginning</figcaption></figure>
+        <figure class="pol tr"><img src="photos/4.jpg" data-n="4" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>she said yes</figcaption></figure>
+      </div>
+      <div>
+        <p>We started dating in 2021, and from the very beginning it felt like we'd found something special. First dates turned into favourite places, inside jokes and adventures, and somewhere along the way we became each other's home.</p>
+        <p>Then Jayden asked the question, and Juliet said yes. Now we can't wait to celebrate the next chapter with the people we love most.</p>
+        <div class="sig">Juliet &amp; Jayden</div>
+      </div>
+    </div>
+    <div class="strip">
+      <figure class="pol"><img src="photos/5.jpg" data-n="5" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2021</figcaption></figure>
+      <figure class="pol"><img src="photos/6.jpg" data-n="6" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2022</figcaption></figure>
+      <figure class="pol"><img src="photos/7.jpg" data-n="7" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
+      <figure class="pol"><img src="photos/8.jpg" data-n="8" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2026</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" id="rsvp">
+    <div class="rsvp-w"><div class="rsvp scal"><div>
+      <h2 class="foil">RSVP</h2>
+      <p class="by">Kindly reply by August 1, 2027</p>
+      <form id="rsvp-form">
+        <div><label for="r-name">Full name</label><input type="text" id="r-name" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next"></div>
+        <fieldset>
+          <legend>Will you attend?</legend>
+          <div class="choice">
+            <label><input type="radio" id="r-yes" name="attending" value="yes" required> Joyfully accepts</label>
+            <label><input type="radio" id="r-no" name="attending" value="no"> Regretfully declines</label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div><label for="r-guests">Number of guests</label>
+            <select id="r-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+          <div><label for="r-email">Email</label><input type="email" id="r-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next"></div>
+        </div>
+        <div><label for="r-diet">Dietary needs</label><input type="text" id="r-diet" name="dietary" placeholder="Allergies, vegetarian, etc." enterkeyhint="next"></div>
+        <div><label for="r-song">Song request</label><input type="text" id="r-song" name="song" placeholder="What will get you on the dance floor?" enterkeyhint="next"></div>
+        <div><label for="r-note">A note for the couple</label><textarea id="r-note" name="note"></textarea></div>
+        <button class="btn" type="submit" id="r-send">Send RSVP</button>
+      </form>
+      <div class="thanks" id="thanks" hidden>
+        <p class="script foil" id="thanks-h">Thank you</p>
+        <p id="thanks-p">Your reply has been received.</p>
+        <button class="btn" type="button" id="again">Send another reply</button>
+      </div>
+    </div></div></div>
+  </section>
+</main>
+
+<footer class="band green" inert>
+  <svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/><text x="50" y="60" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#ead6a6">J&amp;J</text></svg>
+  <div class="script foil">Juliet &amp; Jayden</div>
+  <div class="caps">09 · 18 · 2027</div>
+  <small>Sample date, venue and photos, to be replaced with ours.</small>
+</footer>
+
+<button id="music" hidden aria-label="Play our song">
+  <span class="tag" id="music-tag">♪ Our song</span>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><g class="disc"><use href="#record"/></g></svg>
+  <span class="ico" id="music-ico" aria-hidden="true"></span>
+</button>
+
+<script>
+{
+  /* ====== Settings ====== */
+  const WEDDING = new Date(2027, 8, 18, 16, 0);   // year, month (0 = Jan, 8 = Sep), day, hour, minute
+  const SONG = 'music/song.mp3';
+  const SONG_TITLE = 'Mia & Sebastian\'s Theme';
+  const RSVP_ENDPOINT = '';                       // e.g. a Formspree form URL, so replies reach your inbox
+  const VENUE = 'Willow Creek Estate, Sonoma, California';
+
+  const $ = id => document.getElementById(id);
+
+  /* ---------- calendar + maps open the right app on iPhone vs Android ---------- */
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) {
+    $('cal').href = 'wedding.ics';
+    $('map').href = 'https://maps.apple.com/?q=' + encodeURIComponent(VENUE);
+  }
+
+  /* ---------- music ----------
+     Every unlock happens synchronously inside the guest's tap, which is what iPhone and Android require.
+     The song file plays when it exists; if it is missing, a soft music-box melody plays instead. */
+  const btn = $('music'), ico = $('music-ico'), tag = $('music-tag');
+  const audio = new Audio();
+  audio.loop = true; audio.preload = 'auto'; audio.src = SONG;
+  let ctx = null, mode = null, playing = false, wanted = false, hiddenPause = false;
+  let needTap = false, ours = false, tagT = 0;
+  let next = 0, step = 0, out = null, timer = 0;
+
+  const show = on => {
+    playing = on;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-label', on ? 'Pause our song' : 'Play our song');
+    ico.textContent = on ? '' : '▶';
+  };
+  const label = text => { tag.textContent = text; tag.classList.remove('hide'); };
+  const waiting = () => { btn.setAttribute('aria-label', 'Pause our song'); ico.textContent = '…'; };   // song on its way
+  // 5: the little title tag fades 6 s after the sound really starts, however long that took
+  const fadeTag = () => { clearTimeout(tagT); tagT = setTimeout(() => { if (playing) tag.classList.add('hide'); }, 6000); };
+  show(false);
+
+  // Fallback melody: a music-box Canon in D (public domain)
+  const prog = [[50,[62,66,69],78],[45,[61,64,69],76],[47,[62,66,71],74],[42,[61,66,69],73],
+    [43,[62,67,71],71],[38,[62,66,69],69],[43,[62,67,71],71],[45,[61,64,69],73]];
+  const E = 0.32;
+  const note = (m, t, v) => {
+    const f = 440 * 2 ** ((m - 69) / 12), g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    g.connect(out);
+    [[1, 1], [3, 0.12], [6.3, 0.03]].forEach(([k, a]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.frequency.value = f * k; og.gain.value = a;
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + 2.3);
+    });
+  };
+  const sched = () => {
+    if (!ctx || ctx.state !== 'running') return;
+    if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
+    while (next < ctx.currentTime + 0.7) {
+      const [b, a, mel] = prog[Math.floor(step / 8) % prog.length], e = step % 8;
+      const arp = [null, a[0], a[1], a[2], a[1], a[2], a[1], a[0]];
+      if (e === 0) { note(b, next, 0.22); note(mel, next, 0.2); } else note(arp[e], next, 0.09);
+      next += E; step++;
+    }
+  };
+
+  // Wake the Web Audio clock. iPhone bug (WebKit 281566): after the phone was locked or the guest switched apps,
+  // resume() can hang for good; if it has not answered within 1.5 s, suspending first gets it going again.
+  let asked = 0;
+  const resume = () => {
+    if (!ctx || ctx.state === 'running') return;
+    if (asked && Date.now() - asked > 1500) {
+      asked = Date.now();
+      try { ctx.suspend().then(() => setTimeout(() => { try { ctx.resume().catch(() => {}); } catch (e) {} }, 200), () => {}); } catch (e) {}
+      return;
+    }
+    asked = asked || Date.now();
+    try { ctx.resume().catch(() => {}); } catch (e) {}
+  };
+  // Must run inside the tap: lets sound play even with the iPhone's silent switch on, and wakes Web Audio.
+  const unlock = () => {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          ctx = new AC();
+          // the music box's record button follows the real state of the sound (calls and Siri can interrupt it)
+          ctx.onstatechange = () => {
+            if (ctx.state === 'running') { asked = 0; if (mode === 'synth') needTap = false; }
+            if (mode === 'synth' && !hiddenPause) show(ctx.state === 'running');
+          };
+        }
+      }
+      if (ctx && ctx.state !== 'running') {
+        resume();
+        const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource();
+        src.buffer = b; src.connect(ctx.destination); src.start(0);
+      }
+    } catch (e) {}
+  };
+  const startSynth = () => {
+    if (!ctx) { show(false); needTap = true; label('▶ Tap to play our song'); return; }
+    mode = 'synth';
+    if (!out) {
+      out = ctx.createGain(); out.gain.value = 0.5;
+      const d = ctx.createDelay(), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+      d.delayTime.value = 0.36; fb.gain.value = 0.28; lp.type = 'lowpass'; lp.frequency.value = 2400;
+      out.connect(ctx.destination); out.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(ctx.destination);
+    }
+    resume();
+    next = 0;
+    if (!timer) timer = setInterval(sched, 150);
+    sched();
+    label('♪ Our song'); fadeTag();
+    show(ctx.state === 'running');
+    if (ctx.state !== 'running') needTap = true;
+  };
+  const play = () => {
+    wanted = true; btn.hidden = false;
+    unlock();
+    if (mode === 'synth') { if (ctx.state === 'running') show(true); else needTap = true; return; }   // unlock() has already asked it to resume
+    if (audio.error) {
+      if (audio.error.code === 4) { startSynth(); return; }   // the song file is missing: go straight to the melody
+      try { audio.load(); } catch (e) {}                       // the connection dropped: fetch the song again
+    }
+    if (!playing) { label('♪ Our song is loading…'); waiting(); }
+    let p;
+    try { p = audio.play(); } catch (e) { p = Promise.reject(e); }
+    if (p && p.catch) p.catch(err => {
+      if (playing || !wanted) return;                          // already playing, or the guest stopped it while it loaded
+      if ((audio.error && audio.error.code === 4) || (err && err.name === 'NotSupportedError')) startSynth();
+      else { show(false); needTap = true; label('▶ Tap to play our song'); }   // blocked: the guest's next tap tries again
+    });
+  };
+  const pause = () => {
+    if (mode === 'synth') { try { ctx.suspend(); } catch (e) {} }
+    else { ours = true; audio.pause(); }
+    needTap = false; show(false);
+    clearTimeout(tagT); tag.classList.add('hide');
+  };
+
+  // Keep the record truthful: follow what the song is really doing (calls, Siri and other apps can pause it).
+  audio.addEventListener('playing', () => {
+    if (audio.paused) return;   // a stale event: the guest already stopped it again
+    mode = 'file'; needTap = false; wanted = true; show(true);   // really playing (the phone may resume it on its own after a call)
+    if (!tag.classList.contains('hide')) { label('♪ ' + SONG_TITLE); fadeTag(); }   // swap 'loading' or 'tap to play' for the title, then fade
+    if (ctx && !timer) { try { ctx.suspend(); } catch (e) {} }
+    try {   // lock screen and control centre: song title with the J & J monogram
+      navigator.mediaSession.metadata = new MediaMetadata({ title: SONG_TITLE, artist: 'Juliet & Jayden', album: 'September 18, 2027',
+        artwork: [{ src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] });
+      navigator.mediaSession.setActionHandler('play', () => play());
+      navigator.mediaSession.setActionHandler('pause', () => { wanted = false; pause(); });
+    } catch (e) {}
+  });
+  audio.addEventListener('pause', () => {
+    if (mode === 'synth') return;
+    show(false);
+    if (!ours && !document.hidden) { wanted = false; needTap = false; }
+    ours = false;
+  });
+  audio.addEventListener('error', () => {
+    if (mode === 'synth' || !wanted) return;
+    if (audio.error && audio.error.code === 4) { if (!playing) startSynth(); return; }
+    show(false); needTap = true; label('▶ Tap to play our song');   // the connection dropped mid-song: the next tap fetches it again
+  });
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (playing || (mode !== 'synth' && !audio.paused && !audio.error)) { wanted = false; pause(); } else play();
+  });
+  // If the browser held the song back until a tap (blocked autoplay, a reload, a dropped connection), the guest's next tap starts it.
+  const retry = e => { if (wanted && needTap && !playing && !hiddenPause && !btn.contains(e.target) && !document.body.classList.contains('locked')) play(); };
+  document.addEventListener('touchend', retry, { passive: true });
+  document.addEventListener('click', retry);
+  // Pause when the guest switches apps or locks the phone; pick back up when they return.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (playing || (wanted && mode !== 'synth' && !audio.paused && !audio.error)) { hiddenPause = true; pause(); } }
+    else if (hiddenPause) {
+      hiddenPause = false;
+      if (!wanted) return;                                     // the guest paused it from the lock screen
+      if (mode === 'synth') {
+        resume();
+        setTimeout(() => { if (wanted && mode === 'synth' && !document.hidden && ctx && ctx.state !== 'running') resume(); }, 1600);   // WebKit 281566 watchdog
+      } else {
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => { if (!playing && wanted) { show(false); needTap = true; label('▶ Tap to play our song'); } });
+      }
+    }
+  });
+
+  /* ---------- envelope ---------- */
+  const env = $('env'), intro = $('intro');
+
+  const reveal = () => {
+    document.querySelectorAll('header,main,footer').forEach(e => { e.inert = false; e.removeAttribute('inert'); });
+    intro.inert = true;
+    const h = document.querySelector('.arch h1');
+    if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
+  };
+
+  /* ---------- foldable phones ----------
+     An add-on. Ordinary phones never trigger it. Unfolding (Galaxy Fold, Pixel Fold, iPhone Duo) or flipping open
+     (Galaxy Flip, Razr) breaks the seal and lifts the letter; the guest's tap then opens it and starts the song,
+     because browsers only allow sound after a tap. Held half-open, the intro and invitation split along the fold. */
+  const root = document.documentElement;
+  const sealed = () => !env.classList.contains('open') && !env.classList.contains('peek');
+  const peek = () => {
+    if (!sealed()) return;
+    env.classList.add('peek');
+    $('tap').textContent = 'Tap the letter to open';
+    $('tap').classList.add('glow');
+    $('fold-hint').hidden = true;
+  };
+  const px = n => Math.round(n) + 'px';
+  const layoutFold = () => {
+    let fold = '';
+    try {
+      const s = window.viewport && window.viewport.segments;
+      if (s && s.length === 2) {
+        const [a, b] = s;
+        if (b.x >= a.x + a.width - 1) { fold = 'book'; root.style.setProperty('--s0', px(a.width)); root.style.setProperty('--s1', px(b.width)); root.style.setProperty('--hinge', px(Math.max(0, b.x - a.x - a.width))); }
+        else if (b.y >= a.y + a.height - 1) { fold = 'table'; root.style.setProperty('--s0', px(a.height)); root.style.setProperty('--s1', px(b.height)); root.style.setProperty('--hinge', px(Math.max(0, b.y - a.y - a.height))); }
+      }
+    } catch (e) {}
+    if (fold) root.dataset.fold = fold; else delete root.dataset.fold;
+  };
+  // Unfold detection from the page's own shape (Safari on iPhone Duo has no fold API turned on, so this is all it gets).
+  const size = () => ({ w: root.clientWidth, h: root.clientHeight });
+  const touch = matchMedia('(pointer: coarse)').matches;
+  // A starting pose counts only on a phone-sized touch screen that the page fills, which rules out split screen and pop-up windows.
+  const pose = () => {
+    const s = size(), lo = Math.min(screen.width, screen.height), hi = Math.max(screen.width, screen.height);
+    s.ok = touch && lo <= 540 && hi <= 1100 && Math.min(s.w, s.h) >= 0.7 * lo && Math.max(s.w, s.h) >= 0.55 * hi;
+    return s;
+  };
+  // Book fold: a tall outer screen becomes a much wider one of about the same height (page zoom scales both, so it never matches).
+  // Flip: a small, nearly square cover screen becomes a tall main screen of about the same width. Turning a phone sideways matches neither.
+  const opened = (a, b) =>
+    (a.h >= 1.3 * a.w && b.w >= 1.5 * a.w && b.h >= 0.72 * a.h && b.h >= 0.5 * b.w &&
+      (b.h <= 1.3 * a.h || (b.h <= 1.7 * a.h && b.h / b.w <= 0.9 * a.h / a.w))) ||
+    (a.w <= 560 && a.w >= 0.72 * a.h && a.w <= 1.4 * a.h && b.h >= 1.6 * a.h && b.w >= 0.75 * a.w && b.w <= 1.35 * a.w);
+  // Galaxy Folds on Android 16 can reload the page when folded or unfolded. A guest who had already opened the invitation
+  // comes back to it, not to a sealed envelope; an ordinary reload, or a reload on an ordinary phone, still shows the envelope.
+  const KEY = 'jj-opened';
+  const remember = () => { if (env.classList.contains('open')) try { sessionStorage.setItem(KEY, JSON.stringify(pose())); } catch (e) {} };
+  try {
+    const was = JSON.parse(sessionStorage.getItem(KEY) || 'null'), now = pose();
+    if (was && was.w > 0 && ((was.ok && opened(was, now)) || (now.ok && opened(now, was)))) {   // the smaller screen must be a phone's
+      env.classList.add('open');
+      intro.style.transition = 'none';
+      intro.classList.add('gone');
+      document.body.classList.remove('locked');
+      reveal();
+      wanted = true; needTap = true; btn.hidden = false; show(false); label('▶ Tap to play our song');   // sound needs a fresh tap after a reload
+      remember();
+    }
+  } catch (e) {}
+  const seen = [pose()];
+  let settle = 0;
+  addEventListener('resize', () => {
+    layoutFold();
+    clearTimeout(settle);
+    settle = setTimeout(() => {                 // let the unfold finish, then compare with every earlier pose (one unfold can pass through in-between sizes)
+      const now = pose();
+      if (sealed() && seen.some(p => p.ok && opened(p, now))) peek();
+      seen.push(now); if (seen.length > 8) seen.shift();
+      remember();
+    }, 450);
+  });
+  const refold = () => { layoutFold(); try { if (navigator.devicePosture.type === 'folded') peek(); } catch (e) {} };
+  try { navigator.devicePosture.addEventListener('change', refold); } catch (e) {}
+  try { screen.orientation.addEventListener('change', layoutFold); } catch (e) {}
+  ['(horizontal-viewport-segments: 2)', '(vertical-viewport-segments: 2)'].forEach(q => { try { matchMedia(q).addEventListener('change', layoutFold); } catch (e) {} });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) layoutFold(); });
+  layoutFold();
+  // A gentle "or unfold your phone" line, only when we know it is a foldable on its outer screen.
+  const hint = text => { if (sealed()) { $('fold-hint').textContent = text; $('fold-hint').hidden = false; } };
+  const tallNow = () => root.clientHeight >= 1.3 * root.clientWidth;
+  const squareNow = () => root.clientWidth <= 560 && root.clientWidth >= 0.72 * root.clientHeight && root.clientWidth <= 1.4 * root.clientHeight;
+  const duoScreen = [382, 466].some(v => Math.abs(Math.min(screen.width, screen.height) - v) <= 3);   // the Duo's outer screen reports 466
+  if (/iPhone/.test(navigator.userAgent) && duoScreen && Math.abs(root.clientWidth - 382) <= 3 && root.clientHeight < 680) hint('or unfold your phone');   // iPhone Duo outer screen
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.mobile) navigator.userAgentData.getHighEntropyValues(['model']).then(d => {
+      const m = (d && d.model) || '';
+      const full = pose().ok;   // the page fills a phone-sized screen: the outer screen, not an open phone in split screen
+      if (full && /SM-F9|Fold|TriFold/i.test(m) && tallNow()) hint('or unfold your phone');
+      else if (full && /SM-F7|Flip|razr/i.test(m) && squareNow()) hint('or flip open your phone');
+    }, () => {});
+  } catch (e) {}
+
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    play();
+    remember();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      intro.classList.add('gone');
+      document.body.classList.remove('locked');
+      window.scrollTo(0, 0);
+      reveal();
+    }, reduce ? 200 : 2200);
+  });
+
+  /* ---------- countdown ---------- */
+  let cdt;
+  const tick = () => {
+    const s = Math.max(0, Math.floor((WEDDING - new Date()) / 1000));
+    if (s === 0) { $('cd').innerHTML = '<div style="grid-column:1/-1"><b class="foil">Just married</b></div>'; clearInterval(cdt); return; }
+    $('cd-d').textContent = Math.floor(s / 86400);
+    $('cd-h').textContent = Math.floor(s % 86400 / 3600);
+    $('cd-m').textContent = Math.floor(s % 3600 / 60);
+    $('cd-s').textContent = s % 60;
+  };
+  cdt = setInterval(tick, 1000); tick();
+
+  /* ---------- RSVP ---------- */
+  const form = $('rsvp-form'), thanks = $('thanks'), send = $('r-send');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (RSVP_ENDPOINT) {
+      send.disabled = true; send.textContent = 'Sending…';
+      try {
+        const r = await fetch(RSVP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw 0;
+      } catch (err) {
+        $('thanks-h').textContent = 'Oh no';
+        $('thanks-p').textContent = "Your reply didn't go through. Please check your connection and try again.";
+        form.hidden = true; thanks.hidden = false; send.disabled = false; send.textContent = 'Send RSVP'; return;
+      }
+      send.disabled = false; send.textContent = 'Send RSVP';
+    }
+    const first = (data.name || '').trim().split(/\s+/)[0];
+    $('thanks-h').textContent = first ? 'Thank you, ' + first : 'Thank you';
+    $('thanks-p').textContent = data.attending === 'no'
+      ? "We'll miss you dearly, and we're grateful you let us know."
+      : "We can't wait to celebrate with you.";
+    form.reset(); form.hidden = true; thanks.hidden = false;
+    thanks.scrollIntoView({ block: 'center' });
+  });
+  $('again').addEventListener('click', () => { thanks.hidden = true; form.hidden = false; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
