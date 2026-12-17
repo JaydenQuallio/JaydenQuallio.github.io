@@ -1,0 +1,2 @@
+# Calendar files must keep Windows (CRLF) line endings
+*.ics -text
