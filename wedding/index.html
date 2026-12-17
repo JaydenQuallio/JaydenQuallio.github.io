@@ -513,7 +513,7 @@ function ph(img){
         <li><b>8:00</b><span>Dancing</span></li>
       </ol>
       <div class="acts">
-        <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270918T160000/20270918T230000&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
+        <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270918T160000/20270918T230000&amp;ctz=America/Los_Angeles&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
         <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Willow%20Creek%20Estate%20Sonoma%20California">Get directions</a>
       </div>
     </div>
@@ -588,7 +588,7 @@ function ph(img){
 <script>
 {
   /* ====== Settings ====== */
-  const WEDDING = new Date(2027, 8, 18, 16, 0);   // year, month (0 = Jan, 8 = Sep), day, hour, minute
+  const WEDDING = new Date('2027-09-18T16:00:00-07:00');   // ceremony start in Sonoma time (-07:00 in summer, -08:00 Nov to mid-March), so the countdown is right in every time zone
   const SONG = 'music/song.mp3';
   const SONG_TITLE = 'Mia & Sebastian\'s Theme';
   const RSVP_ENDPOINT = '';                       // e.g. a Formspree form URL, so replies reach your inbox
@@ -904,10 +904,21 @@ function ph(img){
   cdt = setInterval(tick, 1000); tick();
 
   /* ---------- RSVP ---------- */
-  const form = $('rsvp-form'), thanks = $('thanks'), send = $('r-send');
+  const form = $('rsvp-form'), thanks = $('thanks'), send = $('r-send'), again = $('again');
+  if (!RSVP_ENDPOINT) {   // replies aren't connected yet: say so up front instead of pretending they were sent
+    const note = document.createElement('p');
+    note.className = 'by'; note.textContent = 'Online replies open soon';
+    document.querySelector('#rsvp .by').after(note);
+  }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    if (!RSVP_ENDPOINT) {
+      $('thanks-h').textContent = 'Almost there';
+      $('thanks-p').textContent = "Online replies aren't open yet, so this one wasn't sent. Please check back soon.";
+      again.textContent = 'Back to the form';
+      form.hidden = true; thanks.hidden = false; thanks.scrollIntoView({ block: 'center' }); return;
+    }
     if (RSVP_ENDPOINT) {
       send.disabled = true; send.textContent = 'Sending…';
       try {
@@ -916,6 +927,7 @@ function ph(img){
       } catch (err) {
         $('thanks-h').textContent = 'Oh no';
         $('thanks-p').textContent = "Your reply didn't go through. Please check your connection and try again.";
+        again.textContent = 'Try again';
         form.hidden = true; thanks.hidden = false; send.disabled = false; send.textContent = 'Send RSVP'; return;
       }
       send.disabled = false; send.textContent = 'Send RSVP';
@@ -925,10 +937,11 @@ function ph(img){
     $('thanks-p').textContent = data.attending === 'no'
       ? "We'll miss you dearly, and we're grateful you let us know."
       : "We can't wait to celebrate with you.";
+    again.textContent = 'Send another reply';
     form.reset(); form.hidden = true; thanks.hidden = false;
     thanks.scrollIntoView({ block: 'center' });
   });
-  $('again').addEventListener('click', () => { thanks.hidden = true; form.hidden = false; });
+  again.addEventListener('click', () => { thanks.hidden = true; form.hidden = false; });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
