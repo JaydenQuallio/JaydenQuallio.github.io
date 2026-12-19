@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juliet &amp; Jayden · We're getting married</title>
-<meta name="claude:search" content="A digital wedding invitation website in burgundy, olive green and gold foil on textured paper. Guests tap a sealed envelope to open it, a song starts playing from a little vinyl record, and the page reveals the invitation card, a countdown, event details, a love story with polaroid photos and an RSVP form. Styled like a vintage luxury stationery suite with wax seals, painted roses and stamps. On foldable phones, unfolding or flipping the phone open breaks the seal, and holding it half-open splits the invitation across the fold like an open card.">
+<meta name="claude:search" content="A digital wedding invitation website in burgundy, olive green and gold foil on textured paper. Guests tap a sealed envelope to open it, a song starts playing from a little vinyl record, and the page reveals the invitation card, a countdown, event details, a love story with polaroid photos and an RSVP form. Styled like a vintage luxury stationery suite with lace trim, wax seals, painted dahlias and anemones, and stamps. Opening the envelope fans out the invitation, details, dress code and RSVP cards, then zooms into the invitation; a dress code card flips over to show what to wear and what not to wear. On foldable phones, unfolding or flipping the phone open breaks the seal, and holding it half-open splits the invitation across the fold like an open card.">
 <meta name="description" content="Saturday, June 12, 2027 · Tap to open your invitation and RSVP.">
 <link rel="canonical" href="https://jaydenquallio.dev/wedding/">
 <meta name="robots" content="noindex, nofollow">   <!-- shared by link only: keep it out of search results -->
@@ -15,12 +15,12 @@
 <meta property="og:title" content="Juliet &amp; Jayden · We're getting married">
 <meta property="og:description" content="Saturday, June 12, 2027 · Tap to open your invitation and RSVP.">
 <meta property="og:url" content="https://jaydenquallio.dev/wedding/">
-<meta property="og:image" content="https://jaydenquallio.dev/wedding/og-image-june12.jpg">
+<meta property="og:image" content="https://jaydenquallio.dev/wedding/og-image-lace.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An olive envelope sealed with a burgundy J and J wax seal and roses">
+<meta property="og:image:alt" content="A lace-trimmed olive envelope sealed with a burgundy J and J wax seal, with dahlias and anemones">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jaydenquallio.dev/wedding/og-image-june12.jpg">
+<meta name="twitter:image" content="https://jaydenquallio.dev/wedding/og-image-lace.jpg">
 
 <!-- Phone browser polish -->
 <meta name="theme-color" content="#f4eee3">
@@ -41,8 +41,8 @@
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --foil:linear-gradient(100deg,#b0813f 0%,#ecd7a2 20%,#c49953 42%,#f6e7bd 58%,#b78947 78%,#e2c68c 100%)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:500 18px/1.6 var(--body);overflow-x:clip;background:var(--grain),var(--paper)}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 18px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;background:var(--grain),var(--paper)}
 body.locked{overflow:hidden}
 img{max-width:100%}
 h1,h2,h3{font-weight:400;margin:0;line-height:1.05}
@@ -64,9 +64,14 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ---------- intro / envelope ---------- */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow-y:auto;
-  padding:max(24px,env(safe-area-inset-top,0px)) 16px max(24px,env(safe-area-inset-bottom,0px));
-  background:var(--grain),radial-gradient(circle at 50% 38%,#fcf8f0 0,#efe5d3 85%);transition:opacity 1.1s ease,visibility 0s 1.1s}
+  padding:max(24px,env(safe-area-inset-top,0px)) 16px max(24px,env(safe-area-inset-bottom,0px));transition:opacity 1.1s ease,visibility 0s 1.1s}
+#intro::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--grain),radial-gradient(circle at 50% 38%,#fcf8f0 0,#efe5d3 85%);transition:opacity .9s ease}
 #intro.gone{opacity:0;visibility:hidden}
+/* opening: the words step aside, the papers come out, then the invitation zooms into place over the page */
+#intro.opening{overflow:hidden}
+#intro .iw,#intro .it{transition:opacity .5s ease}
+#intro.opening .iw,#intro.opening .it{opacity:0}
+#intro.zoom::before{opacity:0}
 .intro-in{text-align:center;display:grid;justify-items:center;margin-block:auto}   /* centred, but scrolls from the top if it ever overflows */
 .iw,.ie,.it{display:grid;justify-items:center;align-content:center}
 .were{font-family:var(--script);font-size:clamp(46px,11vw,64px);color:var(--wine);line-height:.9}
@@ -77,25 +82,51 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .env:focus-visible{outline:2px solid var(--wine);outline-offset:12px;border-radius:8px}
 .env .back{position:absolute;inset:0;z-index:1;border-radius:5px;background:var(--grain),var(--olive);box-shadow:0 26px 40px -18px #3b2a1a99,0 2px 4px #3b2a1a33}
 .env .back::before{content:"";position:absolute;inset:6px 6px 45%;border-radius:3px 3px 0 0;background:var(--liner)}
-.env{--liner:radial-gradient(circle at 50% 50%,#c6a26344 0 2px,transparent 2.5px) 0 0/16px 16px,repeating-linear-gradient(45deg,#ffffff08 0 8px,transparent 8px 16px),linear-gradient(#6a1729,#4c0e1c)}
-.env .letter{position:absolute;left:7%;right:7%;top:5%;height:88%;z-index:2;background:var(--grain),var(--card);border-radius:3px;display:grid;place-content:center;text-align:center;gap:4px;overflow:hidden;
-  box-shadow:0 0 0 1px #e4d6bd inset,0 -6px 14px -8px #0003;transition:transform 1s .55s cubic-bezier(.2,.7,.2,1)}
-.letter .script{font-size:calc(var(--ew) * .084);font-size:8.4cqi;color:var(--wine);line-height:1.15;white-space:nowrap;padding:0 .3em}
-.letter .caps{font-size:clamp(10px,calc(var(--ew) * .034),12px);font-size:clamp(10px,3.4cqi,12px);color:var(--olive)}
+.env{--liner:var(--grain),linear-gradient(#4f0f1d,#4f0f1d)}   /* solid burgundy inside */
+/* the papers inside: the invitation itself (a copy of the card on the page) on top, then details, dress code and RSVP cards */
+.env .papers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;overflow:clip}   /* sealed: nothing shows (or scrolls) past the envelope's edges */
+#intro.opening .env .papers,.env.peek .papers{overflow:visible;clip-path:inset(-400% 0 0 0)}   /* coming out over the top */
+.env .papers{font:500 18px/1.6 var(--body);letter-spacing:normal;text-align:left;color:var(--ink);text-transform:none}   /* a button doesn't pass the page's font on */
+.paper{position:absolute;left:50%;top:0;width:var(--pw,300px);margin-left:calc(var(--pw,300px) / -2);transform-origin:50% 50%}
+.env.peek .paper{transition:transform 1s .55s cubic-bezier(.2,.7,.2,1)}
+.paper .arch{width:100%!important;max-width:none!important;margin:0!important;justify-self:auto!important}
+.paper.pc{height:var(--ph,420px);border-radius:6px;container-type:inline-size;display:grid;align-content:start;justify-content:center;justify-items:center;text-align:center;gap:calc(var(--pw,300px) * 0.03);gap:3cqi;padding:calc(var(--pw,300px) * 0.15) calc(var(--pw,300px) * 0.08) calc(var(--pw,300px) * 0.1);padding:15cqi 8cqi 10cqi;box-shadow:0 18px 30px -18px #2a0a1299}
+.paper.pc::before{content:"";position:absolute;inset:calc(var(--pw,300px) * 0.034);inset:3.4cqi;border:1px solid #c6a263aa;outline:1px solid #c6a26344;outline-offset:-5px;border-radius:3px;pointer-events:none}
+.paper .script{font-size:calc(var(--pw,300px) * 0.15);font-size:15cqi;line-height:1.1}
+.paper .caps{font-size:calc(var(--pw,300px) * 0.046);font-size:4.6cqi;letter-spacing:.2em}
+.paper .sm{font-size:calc(var(--pw,300px) * 0.054);font-size:5.4cqi;font-style:italic;line-height:1.35}
+.p2{color:var(--cream);background:var(--grain),radial-gradient(ellipse at 50% 0,#6c7044,transparent 70%),var(--olive)}
+.p2 .script{color:var(--goldl)}
+.p2 .mo{width:calc(var(--pw,300px) * 0.54);width:54cqi;aspect-ratio:3/4;border-radius:50%;display:grid;place-content:center;gap:4px;margin:calc(var(--pw,300px) * 0.03) 0;background:var(--grain),var(--wine);box-shadow:inset 0 0 0 8px var(--wine),inset 0 0 0 9px var(--gold),0 0 0 7px #f8f2e6,0 0 0 8px #c6a263aa}
+.p2 .mo b{font:400 calc(var(--pw,300px) * 0.054) var(--caps);font-size:5.4cqi;letter-spacing:.14em;text-transform:uppercase}
+.p2 .mo span{font:400 calc(var(--pw,300px) * 0.11)/1 var(--script);font-size:11cqi;color:var(--goldl)}
+.p3{color:var(--ink);background:var(--grain),var(--card)}
+.p3 .script{color:var(--wine)}
+.p3 .caps{color:var(--olive)}
+.p3 .sw{display:flex;gap:calc(var(--pw,300px) * 0.024);gap:2.4cqi;margin:calc(var(--pw,300px) * 0.02) 0}
+.p3 .sw i{width:calc(var(--pw,300px) * 0.09);width:9cqi;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px var(--card),0 0 0 4px #c6a263aa}
+.p4{--c:var(--wine);border-radius:0;color:var(--cream);box-shadow:none;filter:drop-shadow(0 14px 16px #2a0a1266)}
+.p4 .script{font-family:var(--caps);font-size:calc(var(--pw,300px) * 0.17);font-size:17cqi;letter-spacing:.12em}
+/* lace trim, drawn to fit each shape by the script below */
+svg.lace{position:absolute;pointer-events:none;overflow:visible}
+.env>svg.lace{z-index:4;filter:drop-shadow(0 1px 1px #2b2a1466)}
+#intro.opening .env>svg.lace,.env.peek>svg.lace{z-index:1}   /* the papers slide out over the lace, not under it */
+.flap>svg.lace{z-index:1;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 1.5px 1.5px #2b2a1477)}
 .env .pocket{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;border-radius:5px;overflow:hidden}
 .env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;transform-style:preserve-3d;transition:transform .85s ease,z-index 0s .42s}
 .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .o{background:var(--grain),linear-gradient(#6d7044,#575a32)}
 .flap .in{transform:rotateX(180deg);background:var(--liner)}
-.env .wax{position:absolute;left:50%;top:58%;width:24%;z-index:5;translate:-50% -50%;transition:opacity .4s,scale .4s;filter:drop-shadow(0 3px 3px #0005)}
+.env>.wax{position:absolute;left:50%;top:58%;width:24%;z-index:5;translate:-50% -50%;transition:opacity .4s,scale .4s;filter:drop-shadow(0 3px 3px #0005)}
 .env .rec{position:absolute;right:-17%;top:8%;width:52%;z-index:0;transition:transform 1.2s .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 6px 8px #0004)}
 .env .bloom{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 8px #2a0a1240)}
 .env .b1{left:-22%;bottom:-27%;width:60%}
 .env .b2{right:-14%;top:-24%;width:40%;rotate:160deg}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
-.env.open .letter{transform:translateY(-58%)}
-.env.open .wax{opacity:0;scale:.6}
+.env.open>.wax{opacity:0;scale:.6}
 .env.open .rec{transform:translateX(18%) rotate(140deg)}
+/* once the papers are out, the envelope drops away */
+.env.away>:not(.papers){translate:0 var(--drop,110vh);opacity:0;transition:translate .9s cubic-bezier(.5,0,.75,0),opacity .9s ease-in,transform .85s ease,z-index 0s}
 .tap{margin-top:clamp(44px,8vh,72px);font-family:var(--caps);text-transform:uppercase;letter-spacing:.24em;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:12px;animation:breathe 2.6s ease-in-out infinite}
 .tap::before,.tap::after{content:"";width:28px;border-top:1px solid var(--gold)}
 @keyframes breathe{50%{opacity:.4}}
@@ -129,10 +160,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 /* unfolding the phone breaks the seal and lifts the letter; a tap still opens it and starts the song */
 .env.peek{margin-top:calc(var(--ew) * .2 + 14px)}
 .env.peek:not(.open) .flap{transform:rotateX(116deg);z-index:1}
-.env.peek .wax{opacity:0;scale:.6}
-.env.peek:not(.open) .letter{transform:translateY(-30%)}
-.env.peek:not(.open) .letter::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,#fffaf0cc 50%,transparent);transform:translateX(-120%) skewX(-14deg);animation:sheen 1.5s 1s ease-out forwards;pointer-events:none}
-@keyframes sheen{to{transform:translateX(320%) skewX(-14deg)}}
+.env.peek>.wax{opacity:0;scale:.6}
 .tap.glow{color:var(--wine)}
 /* half-open like a book: words on the left page, envelope on the right, nothing on the fold */
 html[data-fold=book] #intro{padding:0;place-items:stretch}
@@ -231,15 +259,18 @@ nav .mono{font-family:var(--script);font-size:30px;letter-spacing:0;text-transfo
 
 /* ---------- details ---------- */
 .ovals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);justify-items:center}
-.oval{width:100%;max-width:270px;aspect-ratio:3/4;border-radius:50%;display:grid;place-content:center;text-align:center;padding:16% 13%;color:var(--cream);
+.oval{position:relative;width:100%;max-width:270px;aspect-ratio:3/4;border-radius:50%;display:grid;place-content:center;text-align:center;padding:16% 13%;color:var(--cream);
   background:var(--grain),radial-gradient(ellipse at 50% 15%,#7a1f35,transparent 70%),var(--wine);
   box-shadow:inset 0 0 0 9px var(--wine),inset 0 0 0 10px var(--gold),0 22px 32px -22px #2a0a12aa}
 .oval:nth-child(even){background:var(--grain),radial-gradient(ellipse at 50% 15%,#70744a,transparent 70%),var(--olive);box-shadow:inset 0 0 0 9px var(--olive),inset 0 0 0 10px var(--gold),0 22px 32px -22px #1f200faa}
 .oval h3{font-family:var(--caps);font-size:clamp(20px,2.1vw,25px);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
 .oval p{margin:0;font-size:17px;line-height:1.4}
 .oval .big{font-family:var(--script);font-size:34px;color:var(--goldl);margin-bottom:6px;line-height:1}
+.oval>svg.lace{filter:drop-shadow(0 3px 4px #2a0a1226)}
+.oval a{color:var(--goldl);text-underline-offset:3px}
+.ovals{row-gap:clamp(36px,4vw,44px);column-gap:max(28px,2.4vw)}   /* room for the lace between ovals */
 @media(max-width:980px){.ovals{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.ovals{grid-template-columns:minmax(0,1fr);gap:22px}.oval{max-width:250px;aspect-ratio:4/5}}
+@media(max-width:560px){.ovals{grid-template-columns:minmax(0,1fr);gap:40px}.oval{max-width:250px;aspect-ratio:4/5}}
 .steps{list-style:none;padding:0;margin:clamp(48px,7vw,76px) auto 0;max-width:880px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0}
 .steps li{text-align:center;position:relative;padding-top:34px}
 .steps li::before{content:"";position:absolute;top:9px;left:0;right:0;border-top:1px solid var(--gold)}
@@ -254,6 +285,36 @@ nav .mono{font-family:var(--script);font-size:30px;letter-spacing:0;text-transfo
 .btn:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
 .btn.solid{background:var(--wine);color:var(--card)}
 .btn.solid:hover{background:var(--wine2)}
+
+/* ---------- dress code: a card that flips over ---------- */
+.dress{padding-top:0}
+.flip{max-width:500px;margin:auto;perspective:1600px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.flip-in{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;text-align:center;padding:clamp(34px,7vw,52px) clamp(24px,6vw,48px) clamp(28px,6vw,40px);box-shadow:0 26px 40px -24px #2a0a12aa}
+.face::before{content:"";position:absolute;inset:12px;border:1px solid #c6a263aa;outline:1px solid #c6a26344;outline-offset:-6px;border-radius:3px;pointer-events:none}
+.face.front{background:var(--grain),var(--card);color:var(--ink)}
+.face.back{transform:rotateY(180deg);background:var(--grain),radial-gradient(ellipse at 50% 0,#781d33,transparent 70%),var(--wine);color:var(--cream)}
+.face>svg.lace{filter:drop-shadow(0 2px 3px #2a0a1233)}
+.face .eyebrow{font-family:var(--caps);letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--olive);margin:0}
+.face.back .eyebrow{color:var(--goldl)}
+.face h3:focus{outline:none}
+.face h3{font-family:var(--script);font-size:clamp(44px,9vw,56px);color:var(--wine);line-height:1.15;margin:2px 0 4px}
+.face.back h3{color:var(--goldl)}
+.face .style{font-family:var(--caps);letter-spacing:.14em;text-transform:uppercase;font-size:15px;margin:0 0 18px;color:#5b4a43}
+.face.back .style{color:#e5d5bd}
+.face ul{list-style:none;padding:0;margin:0 auto;max-width:24em;display:grid;gap:12px;text-align:left}
+.face li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;line-height:1.4}
+.face li::before{content:"\2713";font:600 15px/1.4 var(--body);color:var(--olive);text-align:center;border:1px solid #c6a263aa;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
+.face.back li::before{content:"\2715";color:var(--goldl)}
+.face .sw{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 14px;margin:22px 0 4px}
+.face .sw span{display:grid;justify-items:center;gap:6px;font-size:13px;font-style:italic;color:#5b4a43}
+.face .sw i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 3px var(--card),0 0 0 4px #c6a263aa,0 4px 8px -2px #0003}
+.face .flip-btn{margin-top:24px;min-height:46px;display:inline-flex;align-items:center;gap:10px;border:1px solid #c6a26399;border-radius:999px;padding:8px 22px;background:none;font:400 13px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);cursor:pointer}
+.face.back .flip-btn{color:var(--goldl)}
+.face .flip-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.face .flip-btn b{font:400 18px/1 var(--body)}
+.dress .tip{text-align:center;font-style:italic;color:#5b4a43;margin:18px 0 0;font-size:16px}
 
 /* ---------- story ---------- */
 .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,84px);align-items:center;max-width:1040px;margin:auto}
@@ -331,27 +392,19 @@ function ph(img){
 <!--DEFS-->
 <svg class="defs" aria-hidden="true">
   <defs>
-    <linearGradient id="pa" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b040e"/><stop offset=".5" stop-color="#6a1327"/><stop offset="1" stop-color="#a6384f"/></linearGradient>
-    <linearGradient id="pb" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33050f"/><stop offset=".55" stop-color="#7b1b31"/><stop offset="1" stop-color="#bd4c64"/></linearGradient>
     <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#848856"/><stop offset="1" stop-color="#474a26"/></linearGradient>
     <radialGradient id="sg" cx="38" cy="32" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9a2840"/><stop offset=".6" stop-color="#701329"/><stop offset="1" stop-color="#4e0a1a"/></radialGradient>
-    <path id="petal" d="M50 50C33 46 19 31 26 16 32 6 44 4 50 10 56 4 68 6 74 16 81 31 67 46 50 50Z"/>
-    <symbol id="rose" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="36" fill="#2b040e"/>
-      <g fill="url(#pa)" stroke="#c85f76" stroke-width=".8" stroke-opacity=".5">
-        <use href="#petal"/><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/>
-      </g>
-      <g fill="url(#pb)" stroke="#d27088" stroke-width=".9" stroke-opacity=".5" transform="translate(50 50) scale(.76) rotate(36) translate(-50 -50)">
-        <use href="#petal"/><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/>
-      </g>
-      <g fill="url(#pa)" stroke="#d27088" stroke-width="1.1" stroke-opacity=".55" transform="translate(50 50) scale(.54) rotate(14) translate(-50 -50)">
-        <use href="#petal"/><use href="#petal" transform="rotate(90 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(270 50 50)"/>
-      </g>
-      <g fill="url(#pb)" stroke="#dc8197" stroke-width="1.6" stroke-opacity=".55" transform="translate(50 50) scale(.34) rotate(60) translate(-50 -50)">
-        <use href="#petal"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/>
-      </g>
-      <path fill="none" stroke="#2b040e" stroke-width="1.4" stroke-linecap="round" d="M50 51c-2-2 0-5 3-4s3 5 0 7-8 1-8-4 5-8 10-6"/>
-    </symbol>
+    <linearGradient id="pa" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b040e"/><stop offset=".5" stop-color="#6a1327"/><stop offset="1" stop-color="#a6384f"/></linearGradient>
+    <linearGradient id="pb" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33050f"/><stop offset=".55" stop-color="#7b1b31"/><stop offset="1" stop-color="#bd4c64"/></linearGradient>
+    <linearGradient id="pw" x1="50" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a0d1c"/><stop offset=".5" stop-color="#8e2a42"/><stop offset="1" stop-color="#d47a8f"/></linearGradient>
+    <linearGradient id="ag" x1="50" y1="50" x2="50" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9c7a6"/><stop offset=".45" stop-color="#f3eadb"/><stop offset="1" stop-color="#fffbf3"/></linearGradient>
+    <radialGradient id="bg" cx="8" cy="7" r="11" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f8e6b0"/><stop offset=".55" stop-color="#d8b366"/><stop offset="1" stop-color="#9c7230"/></radialGradient>
+    <path id="dp" d="M50 50C45 41 44.5 23 50 8 55.5 23 55 41 50 50Z"/>
+    <path id="ap" d="M50 50C37 47 25 33 30 20 35 9 65 9 70 20 75 33 63 47 50 50Z"/>
+    <symbol id="dahlia" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#2b040e"/><g fill="url(#pa)" stroke="#d27088" stroke-width="0.7" stroke-opacity="0.45"><use href="#dp" transform="rotate(0.0 50 50)"/><use href="#dp" transform="rotate(20.0 50 50)"/><use href="#dp" transform="rotate(40.0 50 50)"/><use href="#dp" transform="rotate(60.0 50 50)"/><use href="#dp" transform="rotate(80.0 50 50)"/><use href="#dp" transform="rotate(100.0 50 50)"/><use href="#dp" transform="rotate(120.0 50 50)"/><use href="#dp" transform="rotate(140.0 50 50)"/><use href="#dp" transform="rotate(160.0 50 50)"/><use href="#dp" transform="rotate(180.0 50 50)"/><use href="#dp" transform="rotate(200.0 50 50)"/><use href="#dp" transform="rotate(220.0 50 50)"/><use href="#dp" transform="rotate(240.0 50 50)"/><use href="#dp" transform="rotate(260.0 50 50)"/><use href="#dp" transform="rotate(280.0 50 50)"/><use href="#dp" transform="rotate(300.0 50 50)"/><use href="#dp" transform="rotate(320.0 50 50)"/><use href="#dp" transform="rotate(340.0 50 50)"/></g><g fill="url(#pb)" stroke="#dc8197" stroke-width="0.8" stroke-opacity="0.5" transform="translate(50 50) scale(0.8) translate(-50 -50)"><use href="#dp" transform="rotate(11.0 50 50)"/><use href="#dp" transform="rotate(33.5 50 50)"/><use href="#dp" transform="rotate(56.0 50 50)"/><use href="#dp" transform="rotate(78.5 50 50)"/><use href="#dp" transform="rotate(101.0 50 50)"/><use href="#dp" transform="rotate(123.5 50 50)"/><use href="#dp" transform="rotate(146.0 50 50)"/><use href="#dp" transform="rotate(168.5 50 50)"/><use href="#dp" transform="rotate(191.0 50 50)"/><use href="#dp" transform="rotate(213.5 50 50)"/><use href="#dp" transform="rotate(236.0 50 50)"/><use href="#dp" transform="rotate(258.5 50 50)"/><use href="#dp" transform="rotate(281.0 50 50)"/><use href="#dp" transform="rotate(303.5 50 50)"/><use href="#dp" transform="rotate(326.0 50 50)"/><use href="#dp" transform="rotate(348.5 50 50)"/></g><g fill="url(#pa)" stroke="#dc8197" stroke-width="1" stroke-opacity="0.5" transform="translate(50 50) scale(0.6) translate(-50 -50)"><use href="#dp" transform="rotate(5.0 50 50)"/><use href="#dp" transform="rotate(30.71 50 50)"/><use href="#dp" transform="rotate(56.43 50 50)"/><use href="#dp" transform="rotate(82.14 50 50)"/><use href="#dp" transform="rotate(107.86 50 50)"/><use href="#dp" transform="rotate(133.57 50 50)"/><use href="#dp" transform="rotate(159.29 50 50)"/><use href="#dp" transform="rotate(185.0 50 50)"/><use href="#dp" transform="rotate(210.71 50 50)"/><use href="#dp" transform="rotate(236.43 50 50)"/><use href="#dp" transform="rotate(262.14 50 50)"/><use href="#dp" transform="rotate(287.86 50 50)"/><use href="#dp" transform="rotate(313.57 50 50)"/><use href="#dp" transform="rotate(339.29 50 50)"/></g><g fill="url(#pw)" stroke="#e595a8" stroke-width="1.3" stroke-opacity="0.55" transform="translate(50 50) scale(0.42) translate(-50 -50)"><use href="#dp" transform="rotate(15.0 50 50)"/><use href="#dp" transform="rotate(45.0 50 50)"/><use href="#dp" transform="rotate(75.0 50 50)"/><use href="#dp" transform="rotate(105.0 50 50)"/><use href="#dp" transform="rotate(135.0 50 50)"/><use href="#dp" transform="rotate(165.0 50 50)"/><use href="#dp" transform="rotate(195.0 50 50)"/><use href="#dp" transform="rotate(225.0 50 50)"/><use href="#dp" transform="rotate(255.0 50 50)"/><use href="#dp" transform="rotate(285.0 50 50)"/><use href="#dp" transform="rotate(315.0 50 50)"/><use href="#dp" transform="rotate(345.0 50 50)"/></g><g fill="url(#pb)" stroke="#e595a8" stroke-width="2" stroke-opacity="0.5" transform="translate(50 50) scale(0.26) translate(-50 -50)"><use href="#dp" transform="rotate(0.0 50 50)"/><use href="#dp" transform="rotate(40.0 50 50)"/><use href="#dp" transform="rotate(80.0 50 50)"/><use href="#dp" transform="rotate(120.0 50 50)"/><use href="#dp" transform="rotate(160.0 50 50)"/><use href="#dp" transform="rotate(200.0 50 50)"/><use href="#dp" transform="rotate(240.0 50 50)"/><use href="#dp" transform="rotate(280.0 50 50)"/><use href="#dp" transform="rotate(320.0 50 50)"/></g><circle cx="50" cy="50" r="4.2" fill="#3a0612"/><circle cx="48.6" cy="48.6" r="1.3" fill="#c85f76" opacity=".6"/></symbol>
+    <symbol id="anemone" viewBox="0 0 100 100"><g fill="#e7d8bd" stroke="#c9b48c" stroke-width="0.7" stroke-opacity="0.6" transform="translate(50 50) scale(0.95) translate(-50 -50)"><use href="#ap" transform="rotate(30.0 50 50)"/><use href="#ap" transform="rotate(90.0 50 50)"/><use href="#ap" transform="rotate(150.0 50 50)"/><use href="#ap" transform="rotate(210.0 50 50)"/><use href="#ap" transform="rotate(270.0 50 50)"/><use href="#ap" transform="rotate(330.0 50 50)"/></g><g fill="url(#ag)" stroke="#c9b48c" stroke-width="0.7" stroke-opacity="0.7"><use href="#ap" transform="rotate(0.0 50 50)"/><use href="#ap" transform="rotate(60.0 50 50)"/><use href="#ap" transform="rotate(120.0 50 50)"/><use href="#ap" transform="rotate(180.0 50 50)"/><use href="#ap" transform="rotate(240.0 50 50)"/><use href="#ap" transform="rotate(300.0 50 50)"/></g><g fill="none" stroke="#cdb991" stroke-width=".6" opacity=".55"><path d="M50 44C48 34 48 24 50 14" transform="rotate(0 50 50)"/><path d="M50 44C48 34 48 24 50 14" transform="rotate(60 50 50)"/><path d="M50 44C48 34 48 24 50 14" transform="rotate(120 50 50)"/><path d="M50 44C48 34 48 24 50 14" transform="rotate(180 50 50)"/><path d="M50 44C48 34 48 24 50 14" transform="rotate(240 50 50)"/><path d="M50 44C48 34 48 24 50 14" transform="rotate(300 50 50)"/></g><g stroke="#2a0610" stroke-width=".7" fill="none" opacity=".85"><path d="M60.0 50.0L65.0 50.0"/><path d="M59.7 52.2L66.8 53.8"/><path d="M59.0 54.3L63.5 56.5"/><path d="M57.8 56.2L63.4 60.7"/><path d="M56.2 57.8L59.4 61.7"/><path d="M54.3 59.0L57.5 65.5"/><path d="M52.2 59.7L53.3 64.6"/><path d="M50.0 60.0L50.0 67.2"/><path d="M47.8 59.7L46.7 64.6"/><path d="M45.7 59.0L42.5 65.5"/><path d="M43.8 57.8L40.6 61.7"/><path d="M42.2 56.2L36.6 60.7"/><path d="M41.0 54.3L36.5 56.5"/><path d="M40.3 52.2L33.2 53.8"/><path d="M40.0 50.0L35.0 50.0"/><path d="M40.3 47.8L33.2 46.2"/><path d="M41.0 45.7L36.5 43.5"/><path d="M42.2 43.8L36.6 39.3"/><path d="M43.8 42.2L40.6 38.3"/><path d="M45.7 41.0L42.5 34.5"/><path d="M47.8 40.3L46.7 35.4"/><path d="M50.0 40.0L50.0 32.8"/><path d="M52.2 40.3L53.3 35.4"/><path d="M54.3 41.0L57.5 34.5"/><path d="M56.2 42.2L59.4 38.3"/><path d="M57.8 43.8L63.4 39.3"/><path d="M59.0 45.7L63.5 43.5"/><path d="M59.7 47.8L66.8 46.2"/></g><g fill="#2a0610"><circle cx="65.0" cy="50.0" r="1.25"/><circle cx="66.8" cy="53.8" r="1.25"/><circle cx="63.5" cy="56.5" r="1.25"/><circle cx="63.4" cy="60.7" r="1.25"/><circle cx="59.4" cy="61.7" r="1.25"/><circle cx="57.5" cy="65.5" r="1.25"/><circle cx="53.3" cy="64.6" r="1.25"/><circle cx="50.0" cy="67.2" r="1.25"/><circle cx="46.7" cy="64.6" r="1.25"/><circle cx="42.5" cy="65.5" r="1.25"/><circle cx="40.6" cy="61.7" r="1.25"/><circle cx="36.6" cy="60.7" r="1.25"/><circle cx="36.5" cy="56.5" r="1.25"/><circle cx="33.2" cy="53.8" r="1.25"/><circle cx="35.0" cy="50.0" r="1.25"/><circle cx="33.2" cy="46.2" r="1.25"/><circle cx="36.5" cy="43.5" r="1.25"/><circle cx="36.6" cy="39.3" r="1.25"/><circle cx="40.6" cy="38.3" r="1.25"/><circle cx="42.5" cy="34.5" r="1.25"/><circle cx="46.7" cy="35.4" r="1.25"/><circle cx="50.0" cy="32.8" r="1.25"/><circle cx="53.3" cy="35.4" r="1.25"/><circle cx="57.5" cy="34.5" r="1.25"/><circle cx="59.4" cy="38.3" r="1.25"/><circle cx="63.4" cy="39.3" r="1.25"/><circle cx="63.5" cy="43.5" r="1.25"/><circle cx="66.8" cy="46.2" r="1.25"/></g><circle cx="50" cy="50" r="10.5" fill="#2a0610"/><circle cx="50" cy="50" r="6.5" fill="#4a1a24"/><g fill="#6e7146"><circle cx="48" cy="48" r="1.2"/><circle cx="52.5" cy="49" r="1"/><circle cx="50" cy="52.5" r="1.1"/></g></symbol>
+    <symbol id="billy" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.2" fill="url(#bg)"/><g fill="#8f6526" opacity=".45"><circle cx="7.8" cy="2.2" r=".75"/><circle cx="10.0" cy="2.2" r=".75"/><circle cx="12.2" cy="2.2" r=".75"/><circle cx="4.5" cy="4.2" r=".75"/><circle cx="6.7" cy="4.2" r=".75"/><circle cx="8.9" cy="4.2" r=".75"/><circle cx="11.1" cy="4.2" r=".75"/><circle cx="13.3" cy="4.2" r=".75"/><circle cx="15.5" cy="4.2" r=".75"/><circle cx="3.4" cy="6.1" r=".75"/><circle cx="5.6" cy="6.1" r=".75"/><circle cx="7.8" cy="6.1" r=".75"/><circle cx="10.0" cy="6.1" r=".75"/><circle cx="12.2" cy="6.1" r=".75"/><circle cx="14.4" cy="6.1" r=".75"/><circle cx="16.6" cy="6.1" r=".75"/><circle cx="2.3" cy="8.1" r=".75"/><circle cx="4.5" cy="8.1" r=".75"/><circle cx="6.7" cy="8.1" r=".75"/><circle cx="8.9" cy="8.1" r=".75"/><circle cx="11.1" cy="8.1" r=".75"/><circle cx="13.3" cy="8.1" r=".75"/><circle cx="15.5" cy="8.1" r=".75"/><circle cx="17.7" cy="8.1" r=".75"/><circle cx="3.4" cy="10.0" r=".75"/><circle cx="5.6" cy="10.0" r=".75"/><circle cx="7.8" cy="10.0" r=".75"/><circle cx="10.0" cy="10.0" r=".75"/><circle cx="12.2" cy="10.0" r=".75"/><circle cx="14.4" cy="10.0" r=".75"/><circle cx="16.6" cy="10.0" r=".75"/><circle cx="2.3" cy="11.9" r=".75"/><circle cx="4.5" cy="11.9" r=".75"/><circle cx="6.7" cy="11.9" r=".75"/><circle cx="8.9" cy="11.9" r=".75"/><circle cx="11.1" cy="11.9" r=".75"/><circle cx="13.3" cy="11.9" r=".75"/><circle cx="15.5" cy="11.9" r=".75"/><circle cx="17.7" cy="11.9" r=".75"/><circle cx="3.4" cy="13.9" r=".75"/><circle cx="5.6" cy="13.9" r=".75"/><circle cx="7.8" cy="13.9" r=".75"/><circle cx="10.0" cy="13.9" r=".75"/><circle cx="12.2" cy="13.9" r=".75"/><circle cx="14.4" cy="13.9" r=".75"/><circle cx="16.6" cy="13.9" r=".75"/><circle cx="4.5" cy="15.8" r=".75"/><circle cx="6.7" cy="15.8" r=".75"/><circle cx="8.9" cy="15.8" r=".75"/><circle cx="11.1" cy="15.8" r=".75"/><circle cx="13.3" cy="15.8" r=".75"/><circle cx="15.5" cy="15.8" r=".75"/><circle cx="7.8" cy="17.8" r=".75"/><circle cx="10.0" cy="17.8" r=".75"/><circle cx="12.2" cy="17.8" r=".75"/></g><circle cx="7" cy="6.5" r="2.4" fill="#fff6d8" opacity=".45"/></symbol>
+    <symbol id="plume" viewBox="0 0 30 80"><path d="M15 80C14 60 20 30 17 4" fill="none" stroke="#585b33" stroke-width="1"/><g fill="#8e2a42"><circle cx="6.6" cy="77.2" r="2.05"/><circle cx="15.0" cy="76.0" r="2.05"/><circle cx="23.6" cy="74.8" r="2.00"/><circle cx="9.2" cy="71.8" r="1.95"/><circle cx="15.8" cy="72.4" r="1.95"/><circle cx="22.7" cy="69.4" r="1.89"/><circle cx="11.5" cy="66.3" r="1.84"/><circle cx="16.6" cy="66.9" r="1.84"/><circle cx="21.9" cy="63.9" r="1.79"/><circle cx="10.5" cy="62.7" r="1.74"/><circle cx="17.4" cy="61.5" r="1.74"/><circle cx="24.4" cy="60.3" r="1.69"/><circle cx="12.7" cy="57.3" r="1.64"/><circle cx="18.1" cy="57.9" r="1.64"/><circle cx="23.6" cy="54.9" r="1.58"/><circle cx="14.6" cy="51.9" r="1.53"/><circle cx="18.7" cy="52.5" r="1.53"/><circle cx="22.8" cy="49.4" r="1.48"/><circle cx="13.8" cy="48.2" r="1.43"/><circle cx="19.2" cy="47.0" r="1.43"/><circle cx="24.6" cy="45.8" r="1.38"/><circle cx="15.4" cy="42.8" r="1.33"/><circle cx="19.6" cy="43.4" r="1.33"/><circle cx="23.7" cy="40.4" r="1.27"/><circle cx="16.8" cy="37.4" r="1.22"/><circle cx="19.8" cy="38.0" r="1.22"/><circle cx="22.8" cy="35.0" r="1.17"/><circle cx="16.1" cy="33.8" r="1.12"/><circle cx="20.0" cy="32.6" r="1.12"/><circle cx="23.7" cy="31.3" r="1.07"/><circle cx="17.1" cy="28.3" r="1.02"/><circle cx="20.0" cy="28.9" r="1.02"/><circle cx="22.6" cy="25.9" r="0.96"/><circle cx="17.8" cy="22.9" r="0.91"/><circle cx="19.8" cy="23.5" r="0.91"/><circle cx="21.6" cy="20.5" r="0.86"/><circle cx="17.1" cy="19.3" r="0.81"/><circle cx="19.6" cy="18.1" r="0.81"/><circle cx="21.6" cy="16.9" r="0.76"/><circle cx="17.5" cy="13.8" r="0.71"/><circle cx="19.2" cy="14.4" r="0.71"/><circle cx="20.4" cy="11.4" r="0.65"/><circle cx="17.7" cy="8.4" r="0.60"/><circle cx="18.7" cy="9.0" r="0.60"/><circle cx="19.2" cy="6.0" r="0.55"/></g><g fill="#5a1222"><circle cx="22.1" cy="76.6" r="2.05"/><circle cx="9.8" cy="73.6" r="2.00"/><circle cx="15.4" cy="74.2" r="2.00"/><circle cx="21.3" cy="71.2" r="1.95"/><circle cx="8.6" cy="70.0" r="1.89"/><circle cx="16.2" cy="68.8" r="1.89"/><circle cx="24.0" cy="67.5" r="1.84"/><circle cx="11.0" cy="64.5" r="1.79"/><circle cx="17.0" cy="65.1" r="1.79"/><circle cx="23.2" cy="62.1" r="1.74"/><circle cx="13.2" cy="59.1" r="1.69"/><circle cx="17.7" cy="59.7" r="1.69"/><circle cx="22.5" cy="56.7" r="1.64"/><circle cx="12.2" cy="55.5" r="1.58"/><circle cx="18.4" cy="54.3" r="1.58"/><circle cx="24.6" cy="53.1" r="1.53"/><circle cx="14.2" cy="50.0" r="1.48"/><circle cx="18.9" cy="50.6" r="1.48"/><circle cx="23.8" cy="47.6" r="1.43"/><circle cx="15.8" cy="44.6" r="1.38"/><circle cx="19.4" cy="45.2" r="1.38"/><circle cx="23.0" cy="42.2" r="1.33"/><circle cx="15.1" cy="41.0" r="1.27"/><circle cx="19.7" cy="39.8" r="1.27"/><circle cx="24.3" cy="38.6" r="1.22"/><circle cx="16.4" cy="35.6" r="1.17"/><circle cx="19.9" cy="36.2" r="1.17"/><circle cx="23.3" cy="33.2" r="1.12"/><circle cx="17.5" cy="30.1" r="1.07"/><circle cx="20.0" cy="30.7" r="1.07"/><circle cx="22.3" cy="27.7" r="1.02"/><circle cx="16.7" cy="26.5" r="0.96"/><circle cx="19.9" cy="25.3" r="0.96"/><circle cx="22.8" cy="24.1" r="0.91"/><circle cx="17.5" cy="21.1" r="0.86"/><circle cx="19.7" cy="21.7" r="0.86"/><circle cx="21.6" cy="18.7" r="0.81"/><circle cx="17.9" cy="15.7" r="0.76"/><circle cx="19.4" cy="16.3" r="0.76"/><circle cx="20.5" cy="13.2" r="0.71"/><circle cx="17.2" cy="12.0" r="0.65"/><circle cx="18.9" cy="10.8" r="0.65"/><circle cx="20.1" cy="9.6" r="0.60"/><circle cx="17.4" cy="6.6" r="0.55"/><circle cx="18.4" cy="7.2" r="0.55"/></g></symbol>
     <symbol id="leaf" viewBox="0 0 60 26">
       <path fill="url(#lg)" d="M1 13C12 2 40 0 59 13 40 26 12 24 1 13z"/>
       <path fill="none" stroke="#3a3d1e" stroke-width=".8" d="M3 13C20 12 40 12 57 13"/>
@@ -364,17 +417,22 @@ function ph(img){
     <symbol id="bunch" viewBox="0 0 240 200">
       <use href="#euc" x="-6" y="20" width="44" height="130" transform="rotate(-58 16 85)"/>
       <use href="#euc" x="190" y="50" width="40" height="120" transform="rotate(62 210 110)"/>
+      <use href="#plume" x="2" y="18" width="30" height="80" transform="rotate(-46 17 58)"/>
+      <use href="#plume" x="196" y="70" width="28" height="74" transform="rotate(58 210 107)"/>
       <use href="#leaf" x="0" y="112" width="92" height="40" transform="rotate(-20 46 132)"/>
       <use href="#leaf" x="134" y="132" width="98" height="42" transform="rotate(16 183 153)"/>
       <use href="#leaf" x="72" y="6" width="80" height="34" transform="rotate(-72 112 23)"/>
       <use href="#leaf" x="22" y="48" width="72" height="31" transform="rotate(-38 58 63)"/>
       <use href="#leaf" x="152" y="44" width="76" height="32" transform="rotate(30 190 60)"/>
-      <g fill="#f6efe2"><circle cx="40" cy="78" r="4.5"/><circle cx="31" cy="86" r="3.5"/><circle cx="46" cy="90" r="3"/><circle cx="198" cy="104" r="4.5"/><circle cx="207" cy="95" r="3.5"/><circle cx="160" cy="24" r="3.5"/><circle cx="168" cy="31" r="3"/></g>
-      <use href="#rose" x="28" y="64" width="104" height="104"/>
-      <use href="#rose" x="114" y="78" width="88" height="88"/>
-      <use href="#rose" x="86" y="22" width="68" height="68"/>
-      <g><ellipse cx="186" cy="44" rx="8" ry="10" fill="#7a1a30"/><path d="M178 50c4 6 12 6 16 0" fill="none" stroke="#585b33" stroke-width="2"/><ellipse cx="24" cy="146" rx="7" ry="9" fill="#6c1529" transform="rotate(-30 24 146)"/></g>
-      <g fill="#c6a263"><circle cx="210" cy="72" r="2.4"/><circle cx="12" cy="112" r="2.4"/><circle cx="128" cy="10" r="2.4"/></g>
+      <g fill="none" stroke="#585b33" stroke-width="1.6" stroke-linecap="round"><path d="M186 44C182 58 172 70 160 80"/><path d="M24 148C34 140 44 134 56 130"/><path d="M212 70C204 80 196 86 186 92"/></g>
+      <g fill="#f6efe2"><circle cx="40" cy="78" r="4.5"/><circle cx="31" cy="86" r="3.5"/><circle cx="46" cy="90" r="3"/><circle cx="198" cy="104" r="4.5"/><circle cx="207" cy="95" r="3.5"/><circle cx="160" cy="24" r="3.5"/><circle cx="168" cy="31" r="3"/><circle cx="152" cy="18" r="2.4"/><circle cx="58" cy="170" r="2.8"/><circle cx="66" cy="176" r="2.2"/></g>
+      <use href="#dahlia" x="24" y="60" width="112" height="112"/>
+      <use href="#anemone" x="114" y="74" width="94" height="94"/>
+      <use href="#dahlia" x="88" y="18" width="66" height="66" transform="rotate(14 121 51)"/>
+      <use href="#billy" x="175" y="31" width="22" height="22"/>
+      <use href="#billy" x="12" y="136" width="20" height="20"/>
+      <use href="#billy" x="204" y="62" width="15" height="15"/>
+      <g fill="#c6a263"><circle cx="210" cy="92" r="2.4"/><circle cx="12" cy="112" r="2.4"/><circle cx="128" cy="10" r="2.4"/><circle cx="96" cy="176" r="2"/></g>
     </symbol>
     <symbol id="sprig" viewBox="0 0 44 64">
       <g fill="none" stroke="#c6a263" stroke-width="1.2" stroke-linecap="round">
@@ -423,10 +481,15 @@ function ph(img){
       <div class="who">Juliet &amp; Jayden</div>
     </div>
     <div class="ie">
-    <button class="env" id="env" aria-label="Open the invitation">
+    <button class="env" id="env" aria-label="Open the invitation" data-lace="rect">
       <svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><use href="#record"/></svg>
       <span class="back"></span>
-      <span class="letter"><span class="caps">You are invited</span><span class="script">Juliet &amp; Jayden</span><span class="caps">06 · 12 · 2027</span></span>
+      <span class="papers" id="papers" aria-hidden="true">
+        <span class="paper pc p4 scal"><span class="script foil">RSVP</span><span class="sm">Kindly reply by<br>May 1, 2027</span></span>
+        <span class="paper pc p3"><span class="caps">Dress code</span><span class="script">Formal</span><span class="sw"><i style="background:#5a1222"></i><i style="background:#585b33"></i><i style="background:#c6a263"></i></span><span class="sm">Black tie optional</span></span>
+        <span class="paper pc p2"><span class="script">The details</span><span class="mo"><b class="foil">Ceremony</b><span>4:00 pm</span></span><span class="caps">Reception · 6:30 pm</span></span>
+        <span class="paper p1" id="paper1"></span>
+      </span>
       <svg class="pocket" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="pk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6f7246"/><stop offset="1" stop-color="#62653b"/></linearGradient></defs>
         <polygon points="0,0 0,100 74,56" fill="#63663b"/>
@@ -436,7 +499,7 @@ function ph(img){
         <polyline points="0,0 74,56" fill="none" stroke="#4a4c2c" stroke-width=".35"/>
         <polyline points="142,0 68,56" fill="none" stroke="#4a4c2c" stroke-width=".35"/>
       </svg>
-      <span class="flap"><i class="o"></i><i class="in"></i></span>
+      <span class="flap" data-lace="v"><i class="o"></i><i class="in"></i></span>
       <svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/><text x="50" y="60" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#ead6a6">J&amp;J</text></svg>
       <svg class="bloom b1" viewBox="0 0 240 200" aria-hidden="true"><use href="#bunch"/></svg>
       <svg class="bloom b2" viewBox="0 0 240 200" aria-hidden="true"><use href="#bunch"/></svg>
@@ -501,10 +564,10 @@ function ph(img){
     <div class="wrap">
       <div class="title"><h2>The details</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><p class="sub">Everything you need to know for our day</p></div>
       <div class="ovals">
-        <div class="oval"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>The Garden Chapel<br>Willow Creek Estate<br>Sonoma, California</p></div>
-        <div class="oval"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>The Grand Barn<br>on the estate grounds</p></div>
-        <div class="oval"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>Black tie optional.<br>Jewel tones welcome; the ceremony is on grass.</p></div>
-        <div class="oval"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
+        <div class="oval" data-lace="ellipse"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>The Garden Chapel<br>Willow Creek Estate<br>Sonoma, California</p></div>
+        <div class="oval" data-lace="ellipse"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>The Grand Barn<br>on the estate grounds</p></div>
+        <div class="oval" data-lace="ellipse"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>Black tie optional.<br><a href="#dress">See the dress code</a></p></div>
+        <div class="oval" data-lace="ellipse"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
       </div>
       <ol class="steps">
         <li><b>4:00</b><span>Ceremony</span></li>
@@ -515,6 +578,44 @@ function ph(img){
       <div class="acts">
         <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270612T160000/20270612T230000&amp;ctz=America/Los_Angeles&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
         <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Willow%20Creek%20Estate%20Sonoma%20California">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dress" id="dress" aria-labelledby="dress-h">
+    <div class="wrap">
+      <div class="title"><h2 id="dress-h">Dress code</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><p class="sub">Tap the card to flip it over</p></div>
+      <div class="flip" id="flip">
+        <div class="flip-in">
+          <div class="face front" id="dc-front" data-lace="card">
+            <p class="eyebrow">What to wear</p>
+            <h3 tabindex="-1">Formal attire</h3>
+            <p class="style">Black tie optional</p>
+            <ul>
+              <li>Floor-length gowns, or elegant midi and cocktail dresses</li>
+              <li>Suits or tuxedos, with a tie or bow tie</li>
+              <li>Rich, jewel-toned colors; our wedding colors are very welcome</li>
+              <li>Block heels or wedges, as the ceremony is on the lawn</li>
+            </ul>
+            <div class="sw" role="img" aria-label="Our wedding colors: burgundy, olive and gold">
+              <span><i style="background:#5a1222"></i>Burgundy</span><span><i style="background:#585b33"></i>Olive</span><span><i style="background:#c6a263"></i>Gold</span>
+            </div>
+            <button class="flip-btn" type="button" id="to-back">What not to wear <b aria-hidden="true">&#8635;</b></button>
+          </div>
+          <div class="face back" id="dc-back" data-lace="card" inert>
+            <p class="eyebrow">Kindly avoid</p>
+            <h3 tabindex="-1">What not to wear</h3>
+            <p class="style">Please leave these at home</p>
+            <ul>
+              <li>White, ivory or cream, which are saved for the bride</li>
+              <li>Jeans, shorts or T-shirts</li>
+              <li>Sneakers or flip-flops</li>
+              <li>Stilettos, which sink into the grass</li>
+              <li>Hats or anything that blocks the view of the ceremony</li>
+            </ul>
+            <button class="flip-btn" type="button" id="to-front">What to wear <b aria-hidden="true">&#8635;</b></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -783,9 +884,116 @@ function ph(img){
   const reveal = () => {
     document.querySelectorAll('header,main,footer').forEach(e => { e.inert = false; e.removeAttribute('inert'); });
     intro.inert = true;
-    const h = document.querySelector('.arch h1');
+    const h = document.querySelector('main .arch h1');   // the real card, not the copy inside the envelope
     if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
   };
+
+  /* ---------- lace trim, drawn to fit each shape: the envelope's edge and flap, the detail ovals, the dress code card ---------- */
+  const LACE = {
+    rect:    { band: 6, sc: 10, inset: 1, r: 5, fill: '#f8f2e6' },     // envelope edge
+    v:       { band: 5, sc: 9,  inset: 0, fill: '#f8f2e6' },           // the flap's pointed edge
+    ellipse: { band: 8, sc: 13, inset: 2, fill: '#fffdf8' },           // detail ovals
+    card:    { band: 8, sc: 14, inset: 1, r: 6, fill: '#fffdf8' },     // dress code card
+  };
+  // the shape's edge as dense points [x, y, outward normal x, y], going clockwise
+  const outline = (kind, w, h, o) => {
+    const P = [], add = (x, y, nx, ny) => P.push([x, y, nx, ny]);
+    if (kind === 'ellipse') {
+      const a = w / 2, b = h / 2, M = Math.ceil((a + b) * 3);
+      for (let i = 0; i < M; i++) {
+        const t = i / M * 2 * Math.PI - Math.PI / 2, c = Math.cos(t), s = Math.sin(t), l = Math.hypot(c / a, s / b);
+        add(a + a * c, b + b * s, c / a / l, s / b / l);
+      }
+    } else if (kind === 'v') {   // right corner, down to the point, up to the left corner; the lace hangs below
+      const seg = (x0, y0, x1, y1) => {
+        const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L / 2), tx = (x1 - x0) / L, ty = (y1 - y0) / L;
+        for (let i = 0; i < n; i++) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, ty, -tx);
+      };
+      seg(w, 0, w / 2, h); seg(w / 2, h, 0, 0); add(0, 0, P[P.length - 1][2], P[P.length - 1][3]);
+    } else {   // rounded rectangle
+      const r = Math.min(o.r, w / 2, h / 2), arc = (cx, cy, a0) => { for (let i = 0; i <= 8; i++) { const t = (a0 + i * 90 / 8) * Math.PI / 180; add(cx + r * Math.cos(t), cy + r * Math.sin(t), Math.cos(t), Math.sin(t)); } };
+      const line = (x0, y0, x1, y1, nx, ny) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 3)); for (let i = 1; i < n; i++) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, nx, ny); };
+      arc(r, r, 180); line(r, 0, w - r, 0, 0, -1); arc(w - r, r, 270); line(w, r, w, h - r, 1, 0);
+      arc(w - r, h - r, 0); line(w - r, h, r, h, 0, 1); arc(r, h - r, 90); line(0, h - r, 0, r, -1, 0);
+    }
+    return P;
+  };
+  const f1 = v => v.toFixed(1);
+  const circ = (c, r) => `M${f1(c[0] - r)} ${f1(c[1])}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0Z`;
+  const drawLace = el => {
+    const kind = el.dataset.lace, o = LACE[kind], w = el.offsetWidth, h = el.offsetHeight;
+    if (!o || !w || !h) return;
+    const P = outline(kind, w, h, o), closed = kind !== 'v', n = P.length, segs = closed ? n : n - 1, cum = [0];
+    for (let i = 1; i <= segs; i++) { const p = P[i - 1], q = P[i % n]; cum.push(cum[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1])); }
+    const L = cum[segs], N = Math.max(6, Math.round(L / o.sc)), step = L / N;
+    let j = 0;
+    const at = s => {   // point and normal at distance s along the edge (s only grows)
+      while (j < segs - 1 && cum[j + 1] < s) j++;
+      const p = P[j], q = P[(j + 1) % n], t = (s - cum[j]) / ((cum[j + 1] - cum[j]) || 1);
+      const nx = p[2] + (q[2] - p[2]) * t, ny = p[3] + (q[3] - p[3]) * t, l = Math.hypot(nx, ny) || 1;
+      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, nx / l, ny / l];
+    };
+    const pts = [];
+    for (let k = 0; k <= 2 * N; k++) pts.push(at(Math.min(k * step / 2, L - 1e-6)));
+    const off = (p, d) => [p[0] + p[2] * d, p[1] + p[3] * d], out = o.band - o.inset;
+    let a = off(pts[0], out), d = `M${f1(a[0])} ${f1(a[1])}`, holes = '';
+    for (let k = 0; k < N; k++) {
+      const b = off(closed && k === N - 1 ? pts[0] : pts[2 * k + 2], out), r = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + .01;
+      d += `A${f1(r)} ${f1(r)} 0 0 1 ${f1(b[0])} ${f1(b[1])}`;
+      holes += circ(off(pts[2 * k + 1], out + r * .42), r * .36);           // an eyelet in each scallop
+      holes += circ(off(pts[2 * k], o.band / 2 - o.inset), o.band * .17);   // netting along the band
+      a = b;
+    }
+    const inner = (closed ? P : P.slice().reverse()).filter((_, i, A) => i % 3 === 0 || i === A.length - 1).map(p => off(p, -o.inset));
+    d += closed ? 'Z M' : 'L';
+    d += inner.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'Z';
+    const pad = Math.ceil(o.band - o.inset + o.sc / 2 + 3);   // just past the scallops' reach, so the box never pokes off a phone's edge
+    let svg = el.querySelector(':scope>svg.lace');
+    if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lace'); svg.setAttribute('aria-hidden', 'true'); el.appendChild(svg); }
+    svg.setAttribute('viewBox', `${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`);
+    Object.assign(svg.style, { left: -pad + 'px', top: -pad + 'px', width: w + 2 * pad + 'px', height: h + 2 * pad + 'px' });
+    svg.innerHTML = `<path fill="${o.fill}" fill-rule="evenodd" stroke="#b8935a" stroke-opacity=".7" stroke-width=".6" d="${d}${holes}"/>`;
+  };
+  const laced = document.querySelectorAll('[data-lace]');
+  if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => drawLace(e.target))); laced.forEach(el => ro.observe(el)); }
+  else { laced.forEach(drawLace); addEventListener('resize', () => laced.forEach(drawLace)); }
+
+  /* ---------- the papers inside the envelope ----------
+     The top sheet is a copy of the invitation card on the page, so the paper that comes out is the very card the guest lands on. */
+  const papers = $('papers'), p1 = $('paper1'), arch = document.querySelector('.arch');
+  const sheets = [...papers.querySelectorAll('.paper')];   // back to front: RSVP, dress code, details, the invitation
+  const card = arch.cloneNode(true);
+  card.inert = true; card.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+  p1.appendChild(card);
+  let W0 = 1, H0 = 1;
+  const geo = () => {   // the copy has the real card's width and fonts, so it has its height too
+    W0 = arch.offsetWidth || 340;
+    env.style.setProperty('--pw', W0 + 'px');
+    H0 = p1.offsetHeight || W0 * 1.9;
+    env.style.setProperty('--ph', H0 + 'px');
+  };
+  const STACK = [[-5, 9, -1], [4, 6, .8], [-2, 3, -.5], [0, 0, 0]];   // how the sheets sit inside: x, y (px), tilt (deg)
+  const inScale = () => Math.min(.84 * env.offsetWidth / W0, 1);
+  const inside = (lift = 0) => {
+    geo();
+    const eh = env.offsetHeight, k = inScale();
+    sheets.forEach((p, i) => {
+      const [dx, dy, r] = STACK[i];
+      p.style.transform = `translate(${dx}px,${.07 * eh + H0 * k / 2 - H0 / 2 + dy - lift * (i === 3 ? 1 : .55)}px) rotate(${r}deg) scale(${k})`;
+    });
+  };
+  // a transform that puts a sheet's centre at (x, y) on screen, scaled k and tilted r degrees
+  const place = (x, y, k, r, er) => `translate(${x - (er.left + er.width / 2)}px,${y - (er.top + H0 / 2)}px) rotate(${r}deg) scale(${k})`;
+  const move = (el, to, ms, delay, ease) => {
+    const cs = getComputedStyle(el);
+    return el.animate([{ transform: cs.transform, opacity: cs.opacity }, Object.assign({ opacity: cs.opacity }, to)], { duration: ms, delay: delay || 0, easing: ease || 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let lifted = 0;
+  const resetPapers = () => { if (!env.classList.contains('open')) inside(lifted); };
+  inside();
+  addEventListener('resize', resetPapers);
+  try { document.fonts.ready.then(resetPapers); } catch (e) {}
 
   /* ---------- foldable phones ----------
      An add-on. Ordinary phones never trigger it. Unfolding (Galaxy Fold, Pixel Fold, iPhone Duo) or flipping open
@@ -796,6 +1004,7 @@ function ph(img){
   const peek = () => {
     if (!sealed()) return;
     env.classList.add('peek');
+    lifted = .3 * env.offsetHeight; inside(lifted);   // the invitation rises a little out of the envelope
     $('tap').textContent = 'Tap the letter to open';
     $('tap').classList.add('glow');
     $('fold-hint').hidden = true;
@@ -877,18 +1086,70 @@ function ph(img){
     }, () => {});
   } catch (e) {}
 
+  const finish = quick => {
+    if (!quick) intro.style.transition = 'opacity .45s ease, visibility 0s .45s';   // the card already sits exactly over the real one
+    intro.classList.add('gone');
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+    reveal();
+  };
+  // Tap: the seal breaks, every paper slides out and fans across the screen, the envelope drops away,
+  // then the invitation zooms up into its place on the page.
+  const openSuite = async () => {
+    window.scrollTo(0, 0);
+    intro.classList.add('opening');
+    let fontsIn = Promise.resolve();
+    try { fontsIn = document.fonts.ready; } catch (e) {}
+    await Promise.all([wait(600), Promise.race([fontsIn, wait(1500)])]);   // measure with the real fonts when they arrive in time
+    geo();
+    let er = env.getBoundingClientRect();
+    const k = inScale(), hin = H0 * k, cx = er.left + er.width / 2;
+    sheets.forEach((p, i) => {   // out of the envelope, back sheet first
+      const top = Math.max(12 + (3 - i) * 6, er.top - hin - 16 - (3 - i) * 10);
+      move(p, { transform: place(cx + STACK[i][0], top + hin / 2, k, STACK[i][2] * 2, er) }, 820, i * 110);
+    });
+    await wait(820 + 330 + 60);
+    er = env.getBoundingClientRect();
+    const vw = intro.clientWidth, vh = intro.clientHeight, drop = Math.ceil(vh - er.top + 60);
+    env.style.setProperty('--drop', drop + 'px');
+    env.classList.add('away');   // the envelope drops away, letting go of the papers
+    papers.animate([{ clipPath: 'inset(-400% 0px 0px 0px)' }, { clipPath: `inset(-400% -400% ${-drop - 20}px -400%)` }], { duration: 900, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    const kf = Math.min(.48 * vh / H0, .5 * vw / W0, 1), Hf = H0 * kf, R = Hf * .8, py = vh / 2 + R;
+    const FAN = [21, -18, 10, -2];   // each sheet's angle in the fan, back to front
+    sheets.forEach((p, i) => {
+      const a = FAN[i] * Math.PI / 180;
+      move(p, { transform: place(vw / 2 + R * Math.sin(a), py - R * Math.cos(a), kf, FAN[i], er) }, 1000, (3 - i) * 70, 'cubic-bezier(.3,.65,.2,1)');
+    });
+    await wait(1000 + 210 + 450);
+    const ar = arch.getBoundingClientRect();
+    H0 = p1.offsetHeight || H0;           // in case the fonts arrived mid-way and the card grew
+    er = env.getBoundingClientRect();   // measure again: nothing may move the card's target after this
+    intro.classList.add('zoom');   // the backdrop fades and the page shows through
+    sheets.forEach((p, i) => {
+      if (i === 3) move(p, { transform: place(ar.left + ar.width / 2, ar.top + ar.height / 2, 1, 0, er), opacity: 1 }, 1050, 0, 'cubic-bezier(.5,0,.2,1)');
+      else move(p, { transform: place(vw / 2 + (FAN[i] < 0 ? -1 : 1) * vw * .9, vh * .75, kf, FAN[i] * 2.5, er), opacity: 0 }, 750, i * 70, 'cubic-bezier(.5,0,.8,.4)');
+    });
+    await wait(1100);
+    finish();
+  };
+
   env.addEventListener('click', () => {
     if (env.classList.contains('open')) return;
     env.classList.add('open');
     play();
     remember();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => {
-      intro.classList.add('gone');
-      document.body.classList.remove('locked');
-      window.scrollTo(0, 0);
-      reveal();
-    }, reduce ? 200 : 2200);
+    if (reduce || !p1.animate) { setTimeout(() => finish(true), reduce ? 200 : 2200); return; }
+    openSuite().catch(() => finish(true));
+  });
+
+  /* ---------- dress code card: tap anywhere on it to flip it over ---------- */
+  const flip = $('flip'), dcFront = $('dc-front'), dcBack = $('dc-back');
+  flip.addEventListener('click', e => {
+    const go = flip.contains(document.activeElement) || e.detail === 0 || e.target.closest('.flip-btn'), on = !flip.classList.contains('flipped');
+    flip.classList.toggle('flipped', on);
+    dcFront.inert = on; dcBack.inert = !on;   // only the side facing the guest can be read or focused
+    if (go) (on ? dcBack : dcFront).querySelector('h3').focus({ preventScroll: true });   // screen readers start at the new side's heading
   });
 
   /* ---------- countdown ---------- */
