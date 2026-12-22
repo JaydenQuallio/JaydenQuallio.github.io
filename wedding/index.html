@@ -194,7 +194,8 @@ html[data-fold=book] .hero{max-width:none;grid-template-columns:var(--s0) var(--
 html[data-fold=book] .hero>.side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:0 12px;gap:12px}
 html[data-fold=book] .hero>.side:first-child{grid-area:a}
 html[data-fold=book] .hero>.side:last-child{grid-area:b}
-html[data-fold=book] .arch{--cw:min(440px,var(--s1) - 44px);grid-area:c;grid-column:auto;order:0;margin-top:14px}
+html[data-fold=book] .deck,html[data-fold=book] .arch{--cw:min(440px,var(--s1) - 44px)}
+html[data-fold=book] .deck{grid-area:c;grid-column:auto;order:0;margin-top:14px}
 html[data-fold=book] .badge{width:150px}html[data-fold=book] .stamp{width:150px;padding:16px}html[data-fold=book] .stamp .d{font-size:46px}html[data-fold=book] .stamp .script{font-size:25px}
 
 /* ---------- nav ---------- */
@@ -208,7 +209,7 @@ nav .mono{font-family:var(--script);font-size:30px;letter-spacing:0;text-transfo
 @media(max-width:520px){nav .mono{display:none}nav{gap:20px}nav a{font-size:13px}}
 
 /* ---------- touch: instant press feedback, no double-tap wait, no text selection on controls ---------- */
-a,button,select,label,.arch,.flip{touch-action:manipulation}
+a,button,select,label,.flip{touch-action:manipulation}
 button,nav a,.btn,.badge{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .btn:active,.flip-btn:active,.turn-btn:active,#music:active,.badge:active{scale:.97}
 nav a:active,.oval a:active{opacity:.6}
@@ -219,16 +220,24 @@ nav a:active,.oval a:active{opacity:.6}
 .hero-band{padding-top:clamp(64px,8vw,96px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;max-width:1180px;margin:auto}
 .side{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,48px);justify-items:center}
-/* the invitation: an ornate card that turns over. Everything on it is sized from the card's own width (--u = 1%). */
-.arch{--cw:min(440px,100vw - 2*max(5vw,18px));--u:calc(var(--cw) / 100);position:relative;width:var(--cw);aspect-ratio:500/720;justify-self:center;perspective:1800px;color:var(--cream);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
-.turn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--e-io)}
-.arch.over .turn{transform:rotateY(180deg)}
-.side-a,.side-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.side-b{transform:rotateY(180deg)}
-.side-a,.side-b{background:linear-gradient(var(--wine) 0 0) center/82% 78% no-repeat}   /* hidden behind the picture; keeps the words readable if it is late */
+/* the invitation: two ornate cards, one tucked behind the other. Swipe or tap to bring the other one forward.
+   Everything on a card is sized from its own width (--u = 1%). */
+.deck,.arch{--cw:min(440px,100vw - 2*max(5vw,18px));--u:calc(var(--cw) / 100);width:var(--cw)}
+.deck{position:relative;isolation:isolate;justify-self:center;touch-action:pan-y pinch-zoom}   /* the page still scrolls up and down; sideways belongs to the cards */
+.deck .arch{transition:transform .45s var(--e-out)}
+.deck .c2{position:absolute;left:0;top:0}
+.deck .front{z-index:2}
+.deck .behind{z-index:1;transform:translate(2.5%,.6%) rotate(4deg)}
+.dots{display:flex;justify-content:center;margin-top:10px}
+.dots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--wine);transition:background .2s ease}
+.dots [aria-current=true] i{background:var(--wine)}
+.dots button:focus-visible{outline:2px solid var(--wine);outline-offset:-6px;border-radius:50%}
+.deck .tip{margin:-4px 0 0;text-align:center;font-style:italic;font-size:17px;line-height:1.4;color:#5b4a43}
+.arch{position:relative;aspect-ratio:500/720;background:linear-gradient(var(--wine) 0 0) center/82% 78% no-repeat;color:var(--cream);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
 .arch .plq{position:absolute;inset:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 2px 2px #1a040a55) drop-shadow(0 18px 20px #2a0a1255)}
 .arch .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.side-a .in{padding-top:7%}
+.c1 .in{padding-top:7%}
 .arch .pre{margin:0 0 calc(var(--u)*3.4);font:400 calc(var(--u)*4.3)/1.65 var(--caps);letter-spacing:.15em;text-transform:uppercase;color:#eadcc4}
 .arch h1:focus,.arch h2:focus,.arch .tog:focus{outline:none}
 .arch h1{font-family:var(--script);line-height:1}
@@ -236,10 +245,10 @@ nav a:active,.oval a:active{opacity:.6}
 .arch .nm{font-size:calc(var(--u)*23.5);line-height:1.02;color:#f6ead2}
 .arch .and{font-size:calc(var(--u)*9.5);line-height:1;color:var(--gold);margin:calc(var(--u)*1.5) 0 calc(var(--u)*.5)}
 .turn-btn{margin-top:calc(var(--u)*4.4);min-height:44px;padding:0 14px;border:0;background:none;color:var(--goldl);cursor:pointer;font:400 max(12px,calc(var(--u)*3)) var(--caps);letter-spacing:.16em;text-transform:uppercase}
-.turn-btn b{font:400 1.4em/1 var(--body);margin-left:.3em}
+.turn-btn b{font:400 1.4em/1 var(--body);margin:0 .3em}
 .turn-btn:focus-visible{outline:2px solid var(--gold);outline-offset:0;border-radius:4px}
 .arch .spray{position:absolute;right:-6%;top:-8%;width:39%;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 5px 6px #1a040a88)}
-.side-b .in{padding:0 13%}
+.c2 .in{padding:0 13%}
 .arch .tog{margin:0;font:italic 500 calc(var(--u)*5.2)/1.3 var(--body);color:#eadcc4}
 .arch .when{margin:calc(var(--u)*6) 0;width:100%}
 .arch .when>span{font:400 calc(var(--u)*4.4)/1 var(--caps);letter-spacing:.26em;text-transform:uppercase;padding-left:.26em}
@@ -273,7 +282,7 @@ nav a:active,.oval a:active{opacity:.6}
 .badge:focus-visible{outline:2px solid var(--wine);outline-offset:6px;border-radius:50%}
 @media(max-width:960px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 14px}
-  .arch{grid-column:1/-1;order:-1;margin-top:14px}
+  .deck{grid-column:1/-1;order:-1;margin-top:14px}
   .badge{width:min(178px,100%)}.stamp{width:152px}.stamp .d{font-size:50px}
   .side{gap:34px}
 }
@@ -314,7 +323,8 @@ nav a:active,.oval a:active{opacity:.6}
 @media(max-width:560px){.ovals{grid-template-columns:minmax(0,1fr);gap:78px}.oval{width:min(240px,68vw)}}
 .steps{list-style:none;padding:0;margin:clamp(48px,7vw,76px) auto 0;max-width:880px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0}
 .steps li{text-align:center;position:relative;padding-top:154px}
-.steps img{position:absolute;top:0;left:50%;translate:-50% 0;height:112px;width:auto;max-width:none;filter:drop-shadow(0 6px 6px #2a0a1233)}
+.steps img{position:absolute;top:0;left:50%;translate:-50% 0;height:112px;width:auto;max-width:none}
+.steps li:last-child img{top:-14px;height:128px}
 .steps li::before{content:"";position:absolute;top:135px;left:0;right:0;border-top:1px solid var(--gold)}
 .steps li:first-child::before{left:50%}.steps li:last-child::before{right:50%}
 .steps li::after{content:"";position:absolute;top:129px;left:50%;width:13px;height:13px;translate:-50% 0;rotate:45deg;background:var(--wine);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--gold)}
@@ -478,7 +488,7 @@ function ph(img){
       <span class="back"></span>
       <span class="papers" id="papers" aria-hidden="true">
         <span class="paper pc p4 scal"><span class="script foil">RSVP</span><span class="sm">Kindly reply by<br>May 1, 2027</span></span>
-        <span class="paper pc p3"><span class="caps">Dress code</span><span class="script">Formal</span><span class="sw"><i style="background:#450a18"></i><i style="background:#585b33"></i><i style="background:#c6a263"></i></span><span class="sm">Black tie optional</span></span>
+        <span class="paper pc p3"><span class="caps">Dress code</span><span class="script">Formal</span><span class="sw"><i style="background:#141113"></i></span><span class="sm">All black, please</span></span>
         <span class="paper pc p2"><span class="script">The details</span><span class="mo"><b class="foil">Ceremony</b><span>4:00 pm</span></span><span class="caps">Reception · 6:30 pm</span></span>
         <span class="paper p1" id="paper1"></span>
       </span>
@@ -523,31 +533,34 @@ function ph(img){
         <div class="stamp-w"><div class="stamp scal"><div><div class="script">June</div><div class="d">12</div><div class="y">2027</div></div></div></div>
       </div>
 
-      <article class="arch" id="invite">
-        <div class="turn">
-          <div class="side-a">
-            <img class="plq" src="img/plaque.webp" width="880" height="1267" alt="">
-            <div class="in">
-              <p class="pre">You're invited to<br>the wedding of</p>
-              <h1><span class="nm">Juliet</span><span class="and">and</span><span class="nm">Jayden</span></h1>
-              <button class="turn-btn" type="button" data-turn>Turn the card over <b aria-hidden="true">&#8635;</b></button>
-            </div>
-            <img class="spray" src="img/bouquet-a.webp" width="560" height="809" alt="">
+      <div class="deck" id="invite" role="group" aria-label="Our invitation, two cards">
+        <article class="arch c1 front">
+          <img class="plq" src="img/plaque.webp" width="880" height="1267" alt="">
+          <div class="in">
+            <p class="pre">You're invited to<br>the wedding of</p>
+            <h1><span class="nm">Juliet</span><span class="and">and</span><span class="nm">Jayden</span></h1>
+            <button class="turn-btn" type="button">The date &amp; place <b aria-hidden="true">&#8594;</b></button>
           </div>
-          <div class="side-b" inert>
-            <img class="plq" src="img/plaque.webp" width="880" height="1267" alt="">
-            <div class="in">
-              <p class="tog">Together with their families</p>
-              <div class="when"><span>Saturday</span><h2><span class="mo">June</span><b class="foil">12</b><span class="yr">2027</span></h2></div>
-              <p class="where">Four o'clock in the afternoon</p>
-              <p class="where big">Willow Creek Estate</p>
-              <p class="where">Sonoma, California</p>
-              <button class="turn-btn" type="button" data-turn>Turn back <b aria-hidden="true">&#8635;</b></button>
-            </div>
-            <img class="spray2" src="img/bouquet-c.webp" width="420" height="276" alt="">
+          <img class="spray" src="img/bouquet-a.webp" width="560" height="809" alt="">
+        </article>
+        <article class="arch c2 behind" inert>
+          <img class="plq" src="img/plaque.webp" width="880" height="1267" alt="">
+          <div class="in">
+            <p class="tog">Together with their families</p>
+            <div class="when"><span>Saturday</span><h2><span class="mo">June</span><b class="foil">12</b><span class="yr">2027</span></h2></div>
+            <p class="where">Four o'clock in the afternoon</p>
+            <p class="where big">Willow Creek Estate</p>
+            <p class="where">Sonoma, California</p>
+            <button class="turn-btn" type="button"><b aria-hidden="true">&#8592;</b> The invitation</button>
           </div>
+          <img class="spray2" src="img/bouquet-c.webp" width="420" height="276" alt="">
+        </article>
+        <div class="dots">
+          <button type="button" aria-label="The invitation" aria-current="true"><i></i></button>
+          <button type="button" aria-label="The date and place" aria-current="false"><i></i></button>
         </div>
-      </article>
+        <p class="tip">Swipe or tap the card</p>
+      </div>
 
       <div class="side">
         <a class="badge" href="#details"><img src="img/paper-flower.webp" width="520" height="507" alt=""><span><span class="script">tap</span><span class="caps">for the</span><span class="script big">Details</span></span></a>
@@ -581,14 +594,14 @@ function ph(img){
       <div class="ovals">
         <div class="oval"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>The Garden Chapel<br>Willow Creek Estate<br>Sonoma, California</p></div>
         <div class="oval"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>The Grand Barn<br>on the estate grounds</p></div>
-        <div class="oval"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>Black tie optional.<br><a href="#dress">See the dress code</a></p></div>
+        <div class="oval"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>All black, please.<br><a href="#dress">See the dress code</a></p></div>
         <div class="oval"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
       </div>
       <ol class="steps">
-        <li><img src="img/rings.webp" width="406" height="300" alt="Two gold wedding rings" loading="lazy"><b>4:00</b><span>Ceremony</span></li>
-        <li><img src="img/cocktail.webp" width="291" height="300" alt="A cocktail in a coupe glass" loading="lazy"><b>5:00</b><span>Cocktail hour</span></li>
-        <li><img src="img/cutlery.webp" width="165" height="300" alt="A gold fork and knife" loading="lazy"><b>6:30</b><span>Dinner</span></li>
-        <li><img src="img/couple.webp" width="264" height="300" alt="A bride and groom dancing" loading="lazy"><b>8:00</b><span>Dancing</span></li>
+        <li><img src="img/rings.svg" width="132" height="112" alt="Two wedding rings" loading="lazy"><b>4:00</b><span>Ceremony</span></li>
+        <li><img src="img/cocktail.svg" width="100" height="112" alt="A cocktail in a coupe glass" loading="lazy"><b>5:00</b><span>Cocktail hour</span></li>
+        <li><img src="img/cutlery.svg" width="92" height="112" alt="A fork and knife" loading="lazy"><b>6:30</b><span>Dinner</span></li>
+        <li><img src="img/couple.svg" width="236" height="304" alt="A bride and groom dancing" loading="lazy"><b>8:00</b><span>Dancing</span></li>
       </ol>
       <div class="acts">
         <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270612T160000/20270612T230000&amp;ctz=America/Los_Angeles&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
@@ -606,15 +619,15 @@ function ph(img){
             <span class="trim"></span><span class="sheet"></span>
             <p class="eyebrow">What to wear</p>
             <h3 tabindex="-1">Formal attire</h3>
-            <p class="style">Black tie optional</p>
+            <p class="style">All black, please</p>
             <ul>
+              <li>Black only: it is the one color we ask everyone to wear</li>
               <li>Floor-length gowns, or elegant midi and cocktail dresses</li>
-              <li>Suits or tuxedos, with a tie or bow tie</li>
-              <li>Rich, jewel-toned colors; our wedding colors are very welcome</li>
-              <li>Block heels or wedges, as the ceremony is on the lawn</li>
+              <li>Suits or tuxedos, with a plain black tie or bow tie</li>
+              <li>Black block heels or wedges, as the ceremony is on the lawn</li>
             </ul>
-            <div class="sw" role="img" aria-label="Our wedding colors: burgundy, olive and gold">
-              <span><i style="background:#450a18"></i>Burgundy</span><span><i style="background:#585b33"></i>Olive</span><span><i style="background:#c6a263"></i>Gold</span>
+            <div class="sw" role="img" aria-label="The color to wear: black">
+              <span><i style="background:#141113"></i>Black</span>
             </div>
             <button class="flip-btn" type="button" id="to-back">What not to wear <b aria-hidden="true">&#8635;</b></button>
           </div>
@@ -624,10 +637,13 @@ function ph(img){
             <h3 tabindex="-1">What not to wear</h3>
             <p class="style">Please leave these at home</p>
             <ul>
-              <li>White, ivory or cream, which are saved for the bride</li>
+              <li>Any color other than black</li>
               <li>Jeans, shorts or T-shirts</li>
               <li>Sneakers or flip-flops</li>
+              <li>Decorative or patterned ties</li>
+              <li>Brightly colored heels</li>
               <li>Stilettos, which sink into the grass</li>
+              <li>Sunglasses</li>
               <li>Hats or anything that blocks the view of the ceremony</li>
             </ul>
             <button class="flip-btn" type="button" id="to-front">What to wear <b aria-hidden="true">&#8635;</b></button>
@@ -673,7 +689,7 @@ function ph(img){
         </fieldset>
         <div class="row">
           <div><label for="r-guests">Number of guests</label>
-            <select id="r-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <select id="r-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
           <div><label for="r-email">Email</label><input type="email" id="r-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next"></div>
         </div>
         <div><label for="r-diet">Dietary needs</label><input type="text" id="r-diet" name="dietary" placeholder="Allergies, vegetarian, etc." enterkeyhint="next"></div>
@@ -1051,7 +1067,7 @@ function ph(img){
     intro.classList.add('opening');
     let fontsIn = Promise.resolve();
     try { fontsIn = document.fonts.ready; } catch (e) {}
-    await Promise.all([wait(520), Promise.race([fontsIn, wait(1500)]), Promise.race([Promise.all([...card.querySelectorAll('.side-a img')].map(i => i.decode().catch(() => {}))), wait(2000)])]);   // measure with the real fonts when they arrive in time
+    await Promise.all([wait(520), Promise.race([fontsIn, wait(1500)]), Promise.race([Promise.all([...card.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), wait(2000)])]);   // measure with the real fonts when they arrive in time
     if (done) return;
     geo();
     let er = env.getBoundingClientRect();
@@ -1101,14 +1117,81 @@ function ph(img){
     openSuite().catch(() => finish(true));
   });
 
-  /* ---------- the invitation: tap it to turn it over ---------- */
-  const sideA = arch.querySelector('.side-a'), sideB = arch.querySelector('.side-b');
-  sideB.querySelector('.tog').tabIndex = -1;
-  arch.addEventListener('click', e => {
-    const go = arch.contains(document.activeElement) || e.detail === 0 || e.target.closest('[data-turn]'), on = !arch.classList.contains('over');
-    arch.classList.toggle('over', on);
-    sideA.inert = on; sideB.inert = !on;
-    if (go) (on ? sideB.querySelector('.tog') : sideA.querySelector('h1')).focus({ preventScroll: true });
+  /* ---------- the invitation: two cards, swipe or tap to change ----------
+     The front card follows the finger, slips out to the side and tucks in behind the other one. */
+  const deck = $('invite'), cards = [...deck.querySelectorAll('.arch')], dots = [...deck.querySelectorAll('.dots button')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = 0, leaving = null, swapT = 0;
+  cards[1].querySelector('.tog').tabIndex = -1;
+  const tuck = () => {   // the card that left goes behind, the other one is now in front
+    clearTimeout(swapT); leaving = null;
+    cards.forEach((c, i) => { c.classList.toggle('front', i === cur); c.classList.toggle('behind', i !== cur); c.style.transform = c.style.transition = ''; });
+  };
+  const show2 = (n, dir, focus) => {
+    if (n === cur) return;
+    if (leaving) tuck();
+    const out = cards[cur], into = cards[n];
+    cur = n; leaving = out;
+    cards.forEach((c, i) => { c.inert = i !== n; });
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === n)));
+    if (calm.matches) tuck();
+    else {
+      out.style.transition = 'transform .28s cubic-bezier(.33,.8,.5,1)';
+      out.style.transform = `translateX(${dir * 112}%) rotate(${dir * 6}deg)`;   // clear of the other card, so nothing jumps when it goes behind
+      into.style.transition = 'transform .5s cubic-bezier(.23,1,.32,1)';
+      into.style.transform = 'none';
+      swapT = setTimeout(tuck, 270);
+    }
+    if (focus) into.querySelector(n ? '.tog' : 'h1').focus({ preventScroll: true });
+  };
+  const other = focus => show2(1 - cur, cur ? 1 : -1, focus);   // on to the next card: out to the left; back again: out to the right
+  let drag = null, dragged = false;
+  // a guest who has pinched in to read moves the page around with one finger, not the cards
+  const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.05;
+  if (vv) vv.addEventListener('resize', () => { deck.style.touchAction = zoomed() ? 'manipulation' : ''; });
+  // iPhone: once a sideways swipe has begun, keep the page from scrolling away underneath it
+  deck.addEventListener('touchmove', e => { if (drag && drag.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  deck.addEventListener('dragstart', e => e.preventDefault());
+  deck.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return;
+    dragged = false;
+    if (e.button || e.target.closest('.dots') || zoomed()) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, on: false, lx: e.clientX, lt: e.timeStamp, v: 0 };
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      if (leaving) tuck();
+      drag.on = dragged = true; drag.x += Math.sign(dx) * 8;
+      try { deck.setPointerCapture(drag.id); } catch (err) {}
+      cards.forEach(c => { c.style.transition = 'none'; });
+    }
+    const dt = e.timeStamp - drag.lt;
+    if (dt > 0) { drag.v = .6 * (e.clientX - drag.lx) / dt + .4 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
+    drag.dx = e.clientX - drag.x;
+    const w = deck.offsetWidth, p = Math.min(Math.abs(drag.dx) / w, 1);
+    cards[cur].style.transform = `translateX(${drag.dx}px) rotate(${6 * drag.dx / w}deg)`;
+    cards[1 - cur].style.transform = `translate(${2.5 * (1 - p)}%,${.6 * (1 - p)}%) rotate(${4 * (1 - p)}deg)`;
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    setTimeout(() => { dragged = false; }, 50);
+    const v = e.timeStamp - d.lt > 90 ? 0 : d.v;   // a finger that stopped first isn't a flick
+    const far = Math.abs(d.dx) > .25 * deck.offsetWidth, flick = Math.abs(v) > .3 && Math.abs(d.dx) > 16 && v * d.dx > 0;
+    if (e.type === 'pointerup' && (far || flick)) show2(1 - cur, Math.sign(d.dx));
+    else cards.forEach(c => { c.style.transition = c.style.transform = ''; });   // not far enough: it settles back
+  };
+  deck.addEventListener('pointerup', drop);
+  deck.addEventListener('pointercancel', drop);
+  deck.addEventListener('click', e => {
+    if (dragged) { dragged = false; return; }   // the end of a swipe is not a tap
+    const dot = dots.indexOf(e.target.closest('.dots button'));
+    if (dot >= 0) { show2(dot, dot ? -1 : 1); return; }
+    if (e.target.closest('.arch')) other(deck.contains(document.activeElement) || e.detail === 0 || !!e.target.closest('.turn-btn'));
   });
 
   /* ---------- dress code card: tap anywhere on it to flip it over ---------- */
