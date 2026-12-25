@@ -375,14 +375,14 @@ nav a:active,.oval a:active{opacity:.6}
 .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,84px);align-items:center;max-width:1040px;margin:auto}
 .dark .pair{display:flex;align-items:flex-start;justify-content:center;padding:20px 0}
 .dark .pair .pol{width:min(220px,48%)}
-.dark .pair .pol+.pol{margin-left:-6%;margin-top:64px}
+.dark .pair .pol+.pol{margin-left:-1%;margin-top:64px}
 .story p{margin:0 0 1em;max-width:32em;font-size:19px}
 .story p:first-of-type::first-letter{font-family:var(--caps);float:left;font-size:3.3em;line-height:.85;padding:6px 10px 0 0;color:var(--goldl)}
 .story .sig{font-family:var(--script);font-size:38px;color:var(--goldl)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:1040px;margin:clamp(56px,8vw,88px) auto 0}
 .strip .pol{width:100%}
 .strip .pol:nth-child(odd){rotate:-3deg}.strip .pol:nth-child(even){rotate:3deg;margin-top:24px}
-@media(max-width:560px){.dark .pair .pol+.pol{margin-left:-1%}.dark .pair .pol figcaption{font-size:21px}footer.band{padding-bottom:max(108px,calc(env(safe-area-inset-bottom,0px) + 96px))}}   /* captions clear of each other, last line clear of the record */
+@media(max-width:560px){.dark .pair .pol figcaption{font-size:21px}footer.band{padding-bottom:max(108px,calc(env(safe-area-inset-bottom,0px) + 96px))}}   /* captions clear of each other, last line clear of the record */
 @media(max-width:720px){.story-grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- rsvp ---------- */
@@ -549,8 +549,8 @@ function ph(img){
             <p class="tog">Together with their families</p>
             <div class="when"><span>Saturday</span><h2><span class="mo">June</span><b class="foil">12</b><span class="yr">2027</span></h2></div>
             <p class="where">Four o'clock in the afternoon</p>
-            <p class="where big">Willow Creek Estate</p>
-            <p class="where">Sonoma, California</p>
+            <p class="where big">Montebello Estate</p>
+            <p class="where">Middleton, Idaho</p>
             <button class="turn-btn" type="button"><b aria-hidden="true">&#8592;</b> The invitation</button>
           </div>
           <img class="spray2" src="img/bouquet-c.webp" width="420" height="276" alt="">
@@ -564,7 +564,7 @@ function ph(img){
 
       <div class="side">
         <a class="badge" href="#details"><img src="img/paper-flower.webp" width="520" height="507" alt=""><span><span class="script">tap</span><span class="caps">for the</span><span class="script big">Details</span></span></a>
-        <figure class="pol tr"><img src="photos/2.jpg" data-n="2" alt="Juliet and Jayden" onerror="ph(this)" decoding="async"><figcaption>forever</figcaption></figure>
+        <figure class="pol tr"><img src="photos/2.jpg" data-n="2" alt="Juliet and Jayden holding hands by their little fingers, with the engagement ring showing" onerror="ph(this)" decoding="async"><figcaption>forever</figcaption></figure>
       </div>
     </div>
   </section>
@@ -592,8 +592,8 @@ function ph(img){
     <div class="wrap">
       <div class="title"><h2>The details</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><p class="sub">Everything you need to know for our day</p></div>
       <div class="ovals">
-        <div class="oval"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>The Garden Chapel<br>Willow Creek Estate<br>Sonoma, California</p></div>
-        <div class="oval"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>The Grand Barn<br>on the estate grounds</p></div>
+        <div class="oval"><h3 class="foil">Ceremony</h3><p class="big">4:00 pm</p><p>Montebello Estate<br>26489 Middleton Rd<br>Middleton, Idaho</p></div>
+        <div class="oval"><h3 class="foil">Reception</h3><p class="big">6:30 pm</p><p>Dinner &amp; dancing<br>Montebello Estate,<br>after the ceremony</p></div>
         <div class="oval"><h3 class="foil">Attire</h3><p class="big">Formal</p><p>All black, please.<br><a href="#dress">See the dress code</a></p></div>
         <div class="oval"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
       </div>
@@ -604,8 +604,8 @@ function ph(img){
         <li><img src="img/couple.svg" width="236" height="304" alt="A bride and groom dancing" loading="lazy"><b>8:00</b><span>Dancing</span></li>
       </ol>
       <div class="acts">
-        <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270612T160000/20270612T230000&amp;ctz=America/Los_Angeles&amp;location=Willow%20Creek%20Estate%2C%20Sonoma%2C%20California">Add to calendar</a>
-        <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Willow%20Creek%20Estate%20Sonoma%20California">Get directions</a>
+        <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270612T160000/20270612T230000&amp;ctz=America/Boise&amp;location=Montebello%20Estate%2C%2026489%20Middleton%20Rd%2C%20Middleton%2C%20ID%2083644">Add to calendar</a>
+        <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Montebello%20Estate%2C%2026489%20Middleton%20Rd%2C%20Middleton%2C%20ID%2083644">Get directions</a>
       </div>
     </div>
   </section>
@@ -625,7 +625,7 @@ function ph(img){
               <li>Floor-length gowns, or elegant midi and cocktail dresses</li>
               <li>Suits or tuxedos with a black coat; the dress shirt under it can be white or black</li>
               <li>A plain black tie or bow tie</li>
-              <li>Black block heels or wedges, as the ceremony is on the lawn</li>
+              <li>Black block heels or wedges, which are easier on the garden grounds</li>
             </ul>
             <div class="sw" role="img" aria-label="The color to wear: black">
               <span><i style="background:#141113"></i>Black</span>
@@ -643,7 +643,7 @@ function ph(img){
               <li>Sneakers or flip-flops</li>
               <li>Decorative or patterned ties</li>
               <li>Brightly colored heels</li>
-              <li>Stilettos, which sink into the grass</li>
+              <li>Stilettos, which sink into soft ground</li>
               <li>Sunglasses</li>
               <li>Hats or anything that blocks the view of the ceremony</li>
             </ul>
@@ -658,20 +658,20 @@ function ph(img){
     <div class="title"><h2>Our love story</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg></div>
     <div class="story-grid">
       <div class="pair">
-        <figure class="pol tl"><img src="photos/3.jpg" data-n="3" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>the beginning</figcaption></figure>
-        <figure class="pol tr"><img src="photos/4.jpg" data-n="4" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>she said yes</figcaption></figure>
+        <figure class="pol tl"><img src="photos/3.jpg" data-n="3" alt="Juliet and Jayden smiling together at the start of their relationship" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>the beginning</figcaption></figure>
+        <figure class="pol tr"><img src="photos/4.jpg" data-n="4" alt="Jayden on one knee in the snow beside a frozen lake, holding out a ring to Juliet" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>she said yes</figcaption></figure>
       </div>
       <div>
-        <p>We started dating in 2021, and from the very beginning it felt like we'd found something special. First dates turned into favorite places, inside jokes and adventures, and somewhere along the way we became each other's home.</p>
-        <p>Then Jayden asked the question, and Juliet said yes. Now we can't wait to celebrate the next chapter with the people we love most.</p>
+        <p>We started dating in 2022, and from the very beginning it felt like we'd found something special. First dates turned into favorite places, inside jokes and adventures, and somewhere along the way we became each other's home.</p>
+        <p>Then, on a snowy December day beside a frozen lake, Jayden asked the question, and Juliet said yes. Now we can't wait to celebrate the next chapter with the people we love most.</p>
         <div class="sig">Juliet &amp; Jayden</div>
       </div>
     </div>
     <div class="strip">
-      <figure class="pol"><img src="photos/5.jpg" data-n="5" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2021</figcaption></figure>
-      <figure class="pol"><img src="photos/6.jpg" data-n="6" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2022</figcaption></figure>
-      <figure class="pol"><img src="photos/7.jpg" data-n="7" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
-      <figure class="pol"><img src="photos/8.jpg" data-n="8" alt="Juliet and Jayden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2026</figcaption></figure>
+      <figure class="pol"><img src="photos/5.jpg" data-n="5" alt="Juliet and Jayden in front of tall sunflowers" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2022</figcaption></figure>
+      <figure class="pol"><img src="photos/6.jpg" data-n="6" alt="Jayden kissing Juliet on the forehead as they laugh" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2023</figcaption></figure>
+      <figure class="pol"><img src="photos/7.jpg" data-n="7" alt="Juliet and Jayden at a hot air balloon festival" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
+      <figure class="pol"><img src="photos/8.jpg" data-n="8" alt="Juliet and Jayden on a wooden bridge over a rocky stream" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2026</figcaption></figure>
     </div>
   </section>
 
@@ -711,7 +711,7 @@ function ph(img){
   <img class="wax" src="img/seal.webp" width="420" height="414" alt="">
   <div class="script foil">Juliet &amp; Jayden</div>
   <div class="caps">06 · 12 · 2027</div>
-  <small>Sample time, venue and photos, to be replaced with ours.</small>
+  <small>Times are still being confirmed.</small>
 </footer>
 
 <button id="music" hidden aria-label="Play our song">
@@ -723,11 +723,11 @@ function ph(img){
 <script>
 {
   /* ====== Settings ====== */
-  const WEDDING = new Date('2027-06-12T16:00:00-07:00');   // ceremony start in Sonoma time (-07:00 in summer, -08:00 Nov to mid-March), so the countdown is right in every time zone
+  const WEDDING = new Date('2027-06-12T16:00:00-06:00');   // ceremony start in Idaho Mountain time (-06:00 in summer, -07:00 Nov to mid-March), so the countdown is right in every time zone
   const SONG = 'music/song.mp3';
   const SONG_TITLE = 'Mia & Sebastian\'s Theme';
   const RSVP_ENDPOINT = '';                       // e.g. a Formspree form URL, so replies reach your inbox
-  const VENUE = 'Willow Creek Estate, Sonoma, California';
+  const VENUE = 'Montebello Estate, 26489 Middleton Rd, Middleton, ID 83644';
 
   const $ = id => document.getElementById(id);
 
