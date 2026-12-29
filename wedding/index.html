@@ -400,6 +400,7 @@ textarea{min-height:100px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#8a7a70;font-style:italic}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 fieldset{border:0;padding:0;margin:0}
+form{position:relative}.extra{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
 .choice label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 18px;border:1px solid #c6a26399;border-radius:999px;cursor:pointer;margin:0;font:500 18px var(--body);letter-spacing:0;text-transform:none;color:var(--cream);transition:background .2s}
 .choice input{accent-color:var(--gold);width:19px;height:19px;flex:none}
@@ -409,7 +410,7 @@ fieldset{border:0;padding:0;margin:0}
 .rsvp .btn{border-color:var(--gold);color:var(--wine);background:var(--foil);justify-self:center;margin-top:8px;min-width:220px;font-size:15px}
 @media (hover:hover) and (pointer:fine){.rsvp .btn:hover{filter:brightness(1.06)}}
 .rsvp .btn:disabled{opacity:.6}
-.thanks{text-align:center;padding:24px 0 8px}
+.thanks{text-align:center;padding:24px 0 8px;outline:0}
 .thanks .script{font-size:clamp(44px,9vw,60px);margin:0;line-height:1.1}
 .thanks p{margin:.6em 0 1.4em}
 .thanks .btn{background:none;color:var(--goldl)}
@@ -697,9 +698,10 @@ function ph(img){
         <div><label for="r-diet">Dietary needs</label><input type="text" id="r-diet" name="dietary" placeholder="Allergies, vegetarian, etc." enterkeyhint="next"></div>
         <div><label for="r-song">Song request</label><input type="text" id="r-song" name="song" placeholder="What will get you on the dance floor?" enterkeyhint="next"></div>
         <div><label for="r-note">A note for the couple</label><textarea id="r-note" name="note"></textarea></div>
+        <div class="extra" aria-hidden="true"><label for="r-extra">Leave this box empty</label><input type="text" id="r-extra" name="extra" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore></div>   <!-- only bots see and fill this -->
         <button class="btn" type="submit" id="r-send">Send RSVP</button>
       </form>
-      <div class="thanks" id="thanks" hidden>
+      <div class="thanks" id="thanks" tabindex="-1" role="group" aria-labelledby="thanks-h" aria-describedby="thanks-p" hidden>
         <p class="script foil" id="thanks-h">Thank you</p>
         <p id="thanks-p">Your reply has been received.</p>
         <button class="btn" type="button" id="again">Send another reply</button>
@@ -727,7 +729,7 @@ function ph(img){
   const WEDDING = new Date('2027-06-12T16:00:00-06:00');   // ceremony start in Idaho Mountain time (-06:00 in summer, -07:00 Nov to mid-March), so the countdown is right in every time zone
   const SONG = 'music/song.mp3';
   const SONG_TITLE = 'Mia & Sebastian\'s Theme';
-  const RSVP_ENDPOINT = '';                       // e.g. a Formspree form URL, so replies reach your inbox
+  const RSVP_ENDPOINT = '';                       // the Google Apps Script web app link (…/exec) that emails replies to us
   const VENUE = 'Montebello Estate, 26489 Middleton Rd, Middleton, ID 83644';
 
   const $ = id => document.getElementById(id);
@@ -1241,44 +1243,72 @@ function ph(img){
   cdt = setInterval(tick, 1000); tick();
 
   /* ---------- RSVP ---------- */
+  {   // its own block, so its names can't clash with the rest of the page
   const form = $('rsvp-form'), thanks = $('thanks'), send = $('r-send'), again = $('again');
   if (!RSVP_ENDPOINT) {   // replies aren't connected yet: say so up front instead of pretending they were sent
     const note = document.createElement('p');
     note.className = 'by'; note.textContent = 'Online replies open soon';
     document.querySelector('#rsvp .by').after(note);
   }
+  const SENT = 'rsvp-sent', shown = Date.now();
+  // the id lets a retry after a lost connection count as the same reply; changed answers get a new one
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  let id = newId(), last = '', resend = false;
+  const say = (h, p, button) => {
+    $('thanks-h').textContent = h; $('thanks-p').textContent = p;
+    again.textContent = button || ''; again.hidden = !button;
+    form.hidden = true; thanks.hidden = false; resend = button === 'Try again';
+  };
+  const show = () => { thanks.focus({ preventScroll: true }); thanks.scrollIntoView({ block: 'center' }); };   // focus lets screen readers announce the result
+  const thank = d => say(d.first ? 'Thank you, ' + d.first : 'Thank you',
+    (d.no ? "We'll miss you dearly, and we're grateful you let us know." : "We can't wait to celebrate with you.") + ' Need to change your reply? Just tell one of us.');
+  try {   // one reply per guest: this phone remembers it was sent, and the script turns away a second reply under the same name
+    if (/[?&]reply=again\b/.test(location.search)) localStorage.removeItem(SENT);   // the link we send someone who may reply again
+    const d = RSVP_ENDPOINT && JSON.parse(localStorage.getItem(SENT)); if (d) thank(d);
+  } catch (e) {}
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (send.disabled) return;
     const data = Object.fromEntries(new FormData(form));
     if (!RSVP_ENDPOINT) {
-      $('thanks-h').textContent = 'Almost there';
-      $('thanks-p').textContent = "Online replies aren't open yet, so this one wasn't sent. Please check back soon.";
-      again.textContent = 'Back to the form';
-      form.hidden = true; thanks.hidden = false; thanks.scrollIntoView({ block: 'center' }); return;
+      say('Almost there', "Online replies aren't open yet, so this one wasn't sent. Please check back soon.", 'Back to the form');
+      show(); return;
     }
-    if (RSVP_ENDPOINT) {
-      send.disabled = true; send.textContent = 'Sending…';
-      try {
-        const r = await fetch(RSVP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        if (!r.ok) throw 0;
-      } catch (err) {
-        $('thanks-h').textContent = 'Oh no';
-        $('thanks-p').textContent = "Your reply didn't go through. Please check your connection and try again.";
-        again.textContent = 'Try again';
-        form.hidden = true; thanks.hidden = false; send.disabled = false; send.textContent = 'Send RSVP'; return;
-      }
-      send.disabled = false; send.textContent = 'Send RSVP';
+    const now = JSON.stringify(data); if (last && now !== last) id = newId(); last = now;
+    send.disabled = true; send.textContent = 'Sending…';
+    let res = {};
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+    try {   // sent as plain text: Google's scripts can't answer the extra permission check browsers make for JSON
+      const r = await fetch(RSVP_ENDPOINT, { method: 'POST', signal: stop.signal, body: JSON.stringify({ ...data, id, ms: Date.now() - shown }) });
+      res = await r.json();
+    } catch (err) {}
+    clearTimeout(timer);
+    send.disabled = false; send.textContent = 'Send RSVP';
+    if (res.ok) {
+      const d = { first: data.name.trim().split(/\s+/)[0], no: data.attending === 'no' };
+      try { localStorage.setItem(SENT, JSON.stringify(d)); } catch (err) {}
+      form.reset(); thank(d);
+    } else if (res.error === 'duplicate') {
+      say('Already received', 'We already have a reply under that name. Need to change it? Just tell one of us. If you share a name with another guest, add your middle name and send it again.', 'Back to the form');
+    } else if (res.error === 'invalid') {
+      say('Almost there', 'Please check that your full name is filled in, then send it again.', 'Back to the form');
+    } else {
+      $('r-extra').value = '';   // if a guest's autofill ever filled the hidden box, trying again works
+      say('Oh no', "We couldn't confirm your reply was sent. Please check your connection and try again. If it still doesn't work, please tell one of us directly.", 'Try again');
     }
-    const first = (data.name || '').trim().split(/\s+/)[0];
-    $('thanks-h').textContent = first ? 'Thank you, ' + first : 'Thank you';
-    $('thanks-p').textContent = data.attending === 'no'
-      ? "We'll miss you dearly, and we're grateful you let us know."
-      : "We can't wait to celebrate with you.";
-    again.textContent = 'Send another reply';
-    form.reset(); form.hidden = true; thanks.hidden = false;
-    thanks.scrollIntoView({ block: 'center' });
+    show();
   });
-  again.addEventListener('click', () => { thanks.hidden = true; form.hidden = false; });
+  form.addEventListener('keydown', e => {   // Enter, or the keyboard's Next key, moves on instead of sending a half-filled reply
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
+    e.preventDefault();
+    const f = [...form.elements].filter(x => x.matches('input,select,textarea') && x.id !== 'r-extra' && x.type !== 'radio' || x === e.target || x.id === 'r-yes');
+    const n = f[f.indexOf(e.target) + 1]; if (n) n.focus();
+  });
+  again.addEventListener('click', () => {
+    thanks.hidden = true; form.hidden = false;
+    if (resend) { send.scrollIntoView({ block: 'center' }); send.click(); } else $('r-name').focus();
+  });
+  }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
