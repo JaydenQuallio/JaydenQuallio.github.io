@@ -329,7 +329,7 @@ nav a:active,.oval a:active{opacity:.6}
 .steps li:first-child::before{left:50%}.steps li:last-child::before{right:50%}
 .steps li::after{content:"";position:absolute;top:129px;left:50%;width:13px;height:13px;translate:-50% 0;rotate:45deg;background:var(--wine);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--gold)}
 .steps b{display:block;font-family:var(--caps);font-size:26px;color:var(--wine);font-weight:400}
-.steps span{font-size:17px;font-style:italic}
+.steps span{font-size:17px;font-style:italic}.steps img+span{font-size:21px}   /* no times yet: add <b>4:00</b> before a label to bring one back */
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.steps li:nth-child(2)::before{right:50%}.steps li:nth-child(3)::before{left:50%}}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font:400 14px var(--caps);letter-spacing:.16em;text-transform:uppercase;background:transparent;cursor:pointer;transition:background .2s ease,color .2s ease,scale .16s var(--e-out)}
@@ -379,11 +379,12 @@ nav a:active,.oval a:active{opacity:.6}
 .story p{margin:0 0 1em;max-width:32em;font-size:19px}
 .story p:first-of-type::first-letter{font-family:var(--caps);float:left;font-size:3.3em;line-height:.85;padding:6px 10px 0 0;color:var(--goldl)}
 .story .sig{font-family:var(--script);font-size:38px;color:var(--goldl)}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:1040px;margin:clamp(56px,8vw,88px) auto 0}
-.strip .pol{width:100%}
+.strip{--g:clamp(14px,3vw,34px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--g);max-width:1040px;margin:clamp(56px,8vw,88px) auto 0}
+.strip .pol{--w:calc(100% - 3*var(--g) - 80px);--a:.2272;width:calc(20px + var(--w)*var(--a))}
+.strip .pol:last-child{--a:.3181}.strip .pol:last-child img{aspect-ratio:1120/1000}   /* 2026 is a wider photo: widths share the row so every photo is the same height */
 .strip .pol:nth-child(odd){rotate:-3deg}.strip .pol:nth-child(even){rotate:3deg;margin-top:24px}
 @media(max-width:560px){.dark .pair .pol figcaption{font-size:21px}footer.band{padding-bottom:max(108px,calc(env(safe-area-inset-bottom,0px) + 96px))}}   /* captions clear of each other, last line clear of the record */
-@media(max-width:720px){.story-grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.story-grid{grid-template-columns:minmax(0,1fr)}.strip .pol{--w:calc(100% - var(--g) - 40px);--a:.4999}.strip .pol:nth-child(3){--a:.4166}.strip .pol:last-child{--a:.5832}}
 
 /* ---------- rsvp ---------- */
 .rsvp-w{filter:drop-shadow(0 26px 32px #2a0a1240);max-width:640px;margin:auto}
@@ -529,7 +530,7 @@ function ph(img){
   <section class="band hero-band" id="day">
     <div class="hero">
       <div class="side">
-        <figure class="pol tl"><img src="photos/1.jpg" data-n="1" alt="Jayden and Juliet smiling together at a rodeo arena, Juliet in a black cowboy hat" onerror="ph(this)" decoding="async"><figcaption>us</figcaption></figure>
+        <figure class="pol tl"><img src="photos/1.jpg" data-n="1" alt="Juliet holding Jayden's face in her hands as they smile at each other beside a stone wall" onerror="ph(this)" decoding="async"><figcaption>us</figcaption></figure>
         <div class="stamp-w"><div class="stamp scal"><div><div class="script">June</div><div class="d">12</div><div class="y">2027</div></div></div></div>
       </div>
 
@@ -598,10 +599,10 @@ function ph(img){
         <div class="oval"><h3 class="foil">Gifts</h3><p class="big">With love</p><p>Your presence is our greatest gift. Registry details to follow.</p></div>
       </div>
       <ol class="steps">
-        <li><img src="img/rings.svg" width="132" height="112" alt="Two wedding rings" loading="lazy"><b>4:00</b><span>Ceremony</span></li>
-        <li><img src="img/cocktail.svg" width="100" height="112" alt="A cocktail in a coupe glass" loading="lazy"><b>5:00</b><span>Cocktail hour</span></li>
-        <li><img src="img/cutlery.svg" width="92" height="112" alt="A fork and knife" loading="lazy"><b>6:30</b><span>Dinner</span></li>
-        <li><img src="img/couple.svg" width="236" height="304" alt="A bride and groom dancing" loading="lazy"><b>8:00</b><span>Dancing</span></li>
+        <li><img src="img/rings.svg" width="132" height="112" alt="Two wedding rings" loading="lazy"><span>Ceremony</span></li>
+        <li><img src="img/cocktail.svg" width="100" height="112" alt="A cocktail in a coupe glass" loading="lazy"><span>Cocktail hour</span></li>
+        <li><img src="img/cutlery.svg" width="92" height="112" alt="A fork and knife" loading="lazy"><span>Dinner</span></li>
+        <li><img src="img/couple.svg" width="236" height="304" alt="A bride and groom dancing" loading="lazy"><span>Dancing</span></li>
       </ol>
       <div class="acts">
         <a class="btn solid" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Juliet%20%26%20Jayden%27s%20Wedding&amp;dates=20270612T160000/20270612T230000&amp;ctz=America/Boise&amp;location=Montebello%20Estate%2C%2026489%20Middleton%20Rd%2C%20Middleton%2C%20ID%2083644">Add to calendar</a>
@@ -658,7 +659,7 @@ function ph(img){
     <div class="title"><h2>Our love story</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg></div>
     <div class="story-grid">
       <div class="pair">
-        <figure class="pol tl"><img src="photos/3.jpg" data-n="3" alt="Juliet and Jayden smiling together at the start of their relationship" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>the beginning</figcaption></figure>
+        <figure class="pol tl"><img src="photos/3.jpg" data-n="3" alt="Juliet and Jayden in an escape room, holding signs that say Escaped! and I'm kind of a big deal" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>the beginning</figcaption></figure>
         <figure class="pol tr"><img src="photos/4.jpg" data-n="4" alt="Jayden on one knee in the snow beside a frozen lake, holding out a ring to Juliet" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>she said yes</figcaption></figure>
       </div>
       <div>
@@ -669,9 +670,9 @@ function ph(img){
     </div>
     <div class="strip">
       <figure class="pol"><img src="photos/5.jpg" data-n="5" alt="Juliet and Jayden in front of tall sunflowers" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2022</figcaption></figure>
-      <figure class="pol"><img src="photos/6.jpg" data-n="6" alt="Jayden kissing Juliet on the forehead as they laugh" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2023</figcaption></figure>
-      <figure class="pol"><img src="photos/7.jpg" data-n="7" alt="Juliet and Jayden at a hot air balloon festival" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
-      <figure class="pol"><img src="photos/8.jpg" data-n="8" alt="Juliet and Jayden on a wooden bridge over a rocky stream" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2026</figcaption></figure>
+      <figure class="pol"><img src="photos/6.jpg" data-n="6" alt="Jayden and Juliet kissing and holding hands in a garden" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2023</figcaption></figure>
+      <figure class="pol"><img src="photos/7.jpg" data-n="7" alt="Jayden and Juliet smiling in front of hot air balloons" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
+      <figure class="pol"><img src="photos/8.jpg" data-n="8" alt="Jayden and Juliet smiling at each other at a picnic table, Juliet with a ribbon in her hair" onerror="ph(this)" loading="lazy" decoding="async"><figcaption>2026</figcaption></figure>
     </div>
   </section>
 
